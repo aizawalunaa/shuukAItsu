@@ -1,0 +1,43 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "gop_y",
+  "can_bo_sung",
+  "ban_viet"
+ ],
+ "properties": {
+  "gop_y": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "goc",
+     "sua",
+     "ly_do"
+    ],
+    "properties": {
+     "goc": {
+      "type": "string"
+     },
+     "sua": {
+      "type": "string"
+     },
+     "ly_do": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "can_bo_sung": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "ban_viet": {
+   "type": "string"
+  }
+ }
+}

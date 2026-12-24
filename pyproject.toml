@@ -1,0 +1,39 @@
+[project]
+name = "shuukatsu"
+version = "0.1.0"
+description = "Xem mypage tuyển dụng của nhiều công ty Nhật ở một chỗ, tự đăng nhập, AI tóm tắt."
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "keyring>=25.7.0",
+    "openpyxl>=3.1.5",
+    "pyside6>=6.12.1",
+]
+
+[project.scripts]
+shuukatsu = "shuukatsu.__main__:main"
+
+[build-system]
+requires = ["uv_build>=0.11.22,<0.12"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "PTH"]
+
+[dependency-groups]
+build = [
+    "pyinstaller>=6.22.3",
+]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-xdist>=3.9.0",
+    "ruff>=0.17.8",
+    "trustme>=1.2.1",
+]

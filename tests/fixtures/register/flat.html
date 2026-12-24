@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="ja"><meta charset="utf-8"><title>登録</title>
+<!-- Tự viết, dùng dl và chữ trần, kana nửa giác, 和暦, email tách đôi. Không phải HTML của site thật. -->
+<form method="post" action="/confirm"><dl>
+<dt>氏名</dt><dd><input name="full"></dd>
+<dt>氏名カナ（半角カナ）</dt><dd><input name="kana"></dd>
+<dt>生年月日</dt><dd><select name="y"><option>平成14年</option><option>平成15年</option><option>平成16年</option></select>
+<select name="m"><option>01</option><option>04</option></select><select name="d"><option>01</option><option>15</option></select></dd>
+<dt>E-mail</dt><dd><input name="local">@<input name="domain"></dd>
+<dt>自宅電話番号</dt><dd><input name="home"></dd>
+<dt>携帯番号</dt><dd><input name="mob"></dd>
+<dt>住所</dt><dd><select name="pref"><option value="">-</option><option>東京</option><option>大阪</option><option>京都</option></select><input name="rest"></dd>
+<dt>保護者氏名</dt><dd><input name="parent"></dd>
+<dt>出身高校 卒業年</dt><dd><input name="hs"></dd>
+</dl><a href="#" onclick="document.forms[0].submit()">登録する</a></form></html>

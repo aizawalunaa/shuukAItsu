@@ -1,0 +1,130 @@
+<!DOCTYPE html><html lang="ja"><meta charset="utf-8"><title>マイページ登録</title>
+<!-- Theo khung của form SNAR, đã bỏ tên công ty và mọi giá trị. -->
+<form id="form1"><header id="header">
+<section id="loginForm" class="clearfix">
+<div>
+<input id="wucLoginForm_tbx_id" type="text" name="wucLoginForm$tbx_id"></div>
+<div>
+<input id="wucLoginForm_tbx_password" class="tbx_password" type="text" name="wucLoginForm$tbx_password"></div>
+<div class="loginbtn mainColor ov">
+<a id="wucLoginForm_lkb_login" href="javascript:__doPostBack(*,'')">ログイン</a></div>
+</section></header>
+<h4><span id="lbl_SubTitle">プロフィール情報の入力</span></h4>
+<p>「<span class="required">*</span>」は必須入力項目です。</p>
+<div id="upd_DynamicArea">
+<table class="entryTb">
+<tbody>
+<tr>
+<th>プロフィール情報</th></tr>
+<tr id="input01">
+<td id="th_name" class="td01">氏名
+<span id="lbl_name" class="required">*</span>
+</td>
+<td>
+<input id="tbx_name1" class="inputMText" type="text" name="tbx_name1">
+<input id="tbx_name2" class="inputMText" type="text" name="tbx_name2"></td></tr>
+<tr id="input02">
+<td id="th_kana" class="td01">フリガナ
+<span id="lbl_kana" class="required">*</span>
+</td>
+<td>
+<input id="tbx_kana1" class="inputMText" type="text" name="tbx_kana1">
+<input id="tbx_kana2" class="inputMText" type="text" name="tbx_kana2"></td></tr>
+<tr id="input05">
+<td id="th_mail" class="td01">メインメールアドレス
+<span id="lbl_mail" class="required">*</span>
+</td>
+<td>
+<input id="tbx_mail" class="inputL" type="text" name="tbx_mail">
+<p>最も連絡の取りやすいメールアドレス</p></td></tr>
+<tr id="input05_R">
+<td>再入力
+<span id="lbl_mail2" class="required">*</span></td>
+<td>
+<input id="tbx_mail_R" class="inputL" type="text" name="tbx_mail_R"></td></tr>
+<tr id="input06">
+<td id="th_smail" class="td01">サブメールアドレス
+</td>
+<td>
+<input id="tbx_smail" class="inputL" type="text" name="tbx_smail">
+<p>その他のメールアドレス</p></td></tr>
+<tr id="input06_R">
+<td>再入力</td>
+<td>
+<input id="tbx_smail_R" class="inputL" type="text" name="tbx_smail_R"></td></tr>
+<tr id="input18">
+<td id="th_keitai" class="td01">携帯番号
+<span id="lbl_keitai" class="required">*</span>
+</td>
+<td>
+<input id="tbx_keitai1" class="inputSText" type="text" name="tbx_keitai1">-
+<input id="tbx_keitai2" class="inputSText" type="text" name="tbx_keitai2">-
+<input id="tbx_keitai3" class="inputSText" type="text" name="tbx_keitai3"></td></tr>
+<tr id="input03">
+<td id="th_sex" class="td01">性別
+</td>
+<td>
+<input id="rbt_sex1" type="radio" name="rbt_sex">
+<label for="rbt_sex1">男性</label>
+<input id="rbt_sex2" type="radio" name="rbt_sex">
+<label for="rbt_sex2">女性</label>
+<input id="rbt_sex3" type="radio" name="rbt_sex">
+<label for="rbt_sex3">無回答</label>
+<p>＊回答を控えたい場合は未選択のままご提出ください</p></td></tr>
+<tr id="input04">
+<td id="th_birth" class="td01">生年月日
+<span id="lbl_birth" class="required">*</span>
+</td>
+<td>
+<select id="ddl_birthY" class="birth01" name="ddl_birthY"><option></option><option>2002</option><option>2003</option><option>2004</option></select>年
+<select id="ddl_birthM" name="ddl_birthM"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select>月
+<select id="ddl_birthD" name="ddl_birthD"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option><option>19</option><option>20</option><option>21</option><option>22</option><option>23</option><option>24</option><option>25</option><option>26</option><option>27</option><option>28</option><option>29</option><option>30</option><option>31</option></select>日</td></tr>
+<tr id="input19">
+<td id="th_sotsuy" class="td01">卒業見込み（または卒業年月）
+<span id="lbl_sotsuy" class="required">*</span>
+</td>
+<td>
+<select id="ddl_sotsuyY" name="ddl_sotsuyY"><option></option><option>2027</option><option>2028</option><option>2029</option></select>年
+<select id="ddl_sotsuyM" name="ddl_sotsuyM"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select>月</td></tr></tbody></table>
+<div id="upd_Zip_1">
+<table class="entryTb">
+<tbody>
+<tr>
+<th>住所情報</th></tr>
+<tr id="input07">
+<td id="th_zip" class="td01">郵便番号
+</td>
+<td>
+<input id="tbx_zip1" class="inputSText" type="text" name="tbx_zip1" maxlength="3">-
+<input id="tbx_zip2" class="inputSText" type="text" name="tbx_zip2" maxlength="4">
+<a id="lkb_zip" class="addSeach pointColor ov" href="javascript:__doPostBack('lkb_zip','')" onclick="return mfnChkInputData(0);">住所検索</a></td></tr>
+<tr id="input08">
+<td id="th_ken" class="td01">都道府県
+<span id="lbl_ken" class="required">*</span>
+</td>
+<td>
+<select id="ddl_ken" name="ddl_ken"><option></option><option>北海道</option><option>東京都</option><option>京都府</option><option>大阪府</option><option>海外</option><option>その他</option></select>
+</td></tr>
+<tr id="input09">
+<td id="th_addr1" class="td01">市区郡番地
+<span id="lbl_addr1" class="required">*</span>
+</td>
+<td>
+<input id="tbx_addr1" class="inputL" type="text" name="tbx_addr1">
+<p>例）見本区見本町</p></td></tr>
+<tr id="input10">
+<td id="th_addr2" class="td01">マンション・アパート名
+</td>
+<td>
+<input id="tbx_addr2" class="inputL" type="text" name="tbx_addr2">
+<p>例）見本アパート</p></td></tr>
+<tr id="input16">
+<td id="th_tel1" class="td01">電話番号
+</td>
+<td>
+<input id="tbx_tel11" class="inputSText" type="text" name="tbx_tel11">-
+<input id="tbx_tel12" class="inputSText" type="text" name="tbx_tel12">-
+<input id="tbx_tel13" class="inputSText" type="text" name="tbx_tel13"></td></tr></tbody></table></div>
+</div>
+<a id="lkb_Next_Prf" href="#">次 へ</a>
+</form></html>

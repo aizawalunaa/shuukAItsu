@@ -1,0 +1,60 @@
+/* Phần nền chung, theo khung base.css của Hallmark cho app screen. */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; height: 100%; }
+/* Không dùng ::-webkit-scrollbar: có nó thì mỗi lần chuyển cảnh Chromium tính lại style cả trang */
+* { scrollbar-width: thin; }
+html { scrollbar-color: var(--color-rule) transparent; }
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font: var(--weight-body) var(--text-md) / var(--leading-body) var(--font-body);
+  caret-color: var(--color-accent);
+  cursor: default;
+  user-select: none;
+}
+::selection { background: color-mix(in oklab, var(--color-accent) 24%, transparent); }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+h1, h2, h3, p, ol, ul, dl, dd, figure { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+h1, h2, h3 {
+  min-width: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-synthesis: none;
+  line-height: var(--leading-tight);
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+:lang(ja) :is(h1, h2, h3) { font-variant-numeric: lining-nums; }
+p { text-wrap: pretty; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+svg { display: block; flex-shrink: 0; }
+[hidden] { display: none !important; }
+.glyph {
+  display: inline-block;
+  font-family: var(--font-icon);
+  font-size: var(--text-md);
+  font-weight: 400;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.text { user-select: text; cursor: auto; }
+.num { font-variant-numeric: tabular-nums lining-nums; }
+.quiet { color: var(--color-muted); }
+.clip { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+[data-motion="off"] *, [data-motion="off"] *::before, [data-motion="off"] *::after {
+  animation: none !important;
+  scroll-behavior: auto !important;
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}

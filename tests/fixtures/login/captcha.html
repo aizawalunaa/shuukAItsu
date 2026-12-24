@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<!-- Giả lập: trang login có xác thực ảnh. App phải dừng tự động và để người dùng tự làm. -->
+<html lang="ja">
+<head><meta charset="utf-8"><title>マイページ ログイン | 株式会社サンプル</title></head>
+<body>
+<form action="/login" method="post">
+  <label for="f1">ログインID</label><input type="text" id="f1" name="f1">
+  <label for="f2">パスワード</label><input type="password" id="f2" name="f2">
+  <div class="g-recaptcha" data-sitekey="dummy-sitekey"></div>
+  <label for="f3">画像認証：表示されている文字を入力してください</label><input type="text" id="f3" name="f3">
+  <input type="submit" value="ログイン" data-test="login">
+</form>
+</body>
+</html>

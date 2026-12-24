@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi" data-mode="light" data-motion="on">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'">
+<title>shuukatsu</title>
+<meta name="description" content="Vỏ của app shuukatsu: danh sách công ty và các sự kiện sắp tới.">
+<script src="early.js"></script>
+<link rel="stylesheet" href="shell.css">
+<script defer src="words.js"></script>
+<script defer src="dom.js"></script>
+<script defer src="markdown.js"></script>
+<script defer src="side.js"></script>
+<script defer src="forms.js"></script>
+<script defer src="screens.js"></script>
+<script defer src="web.js"></script>
+<script defer src="pull.js"></script>
+<script defer src="chat.js"></script>
+<script defer src="settings.js"></script>
+<script defer src="answers.js"></script>
+<script defer src="person.js"></script>
+<script defer src="register.js"></script>
+<script defer src="dashboard.js"></script>
+<script defer src="shell.js"></script>
+<script defer src="timeline.js"></script>
+</head>
+<body>
+<div class="shell" id="shell" data-side="open" data-page="home">
+  <nav class="side" id="side" aria-label="shuukatsu">
+    <div class="side-top">
+      <button class="icon" type="button" id="side-toggle" aria-controls="side" aria-expanded="true"></button>
+      <span class="wordmark side-wide">shuukatsu</span>
+    </div>
+    <ul id="side-home"></ul>
+    <div class="side-head side-wide" id="side-head"></div>
+    <ul class="companies" id="companies"></ul>
+    <ul class="pages" id="pages"></ul>
+  </nav>
+  <header class="bar">
+    <label class="find" id="find-box">
+      <input id="find" type="search" name="company" autocomplete="off" spellcheck="false">
+    </label>
+    <p class="unseen" id="find-count" role="status"></p>
+    <div class="run" id="run"></div>
+    <button class="icon" type="button" id="chat-toggle" aria-controls="chat" hidden></button>
+    <div class="toast" id="toast" role="status" hidden></div>
+    <div class="meter" id="meter" hidden><i></i></div>
+  </header>
+  <main class="main" id="main" tabindex="-1"></main>
+  <div class="grip side-grip" id="side-grip" role="separator" aria-orientation="vertical" aria-controls="side" tabindex="0"></div>
+  <aside class="chat" id="chat" aria-label="AI" hidden>
+    <div class="grip" id="grip" role="separator" aria-orientation="vertical" aria-controls="chat" tabindex="0"></div>
+    <div class="chat-body" id="chat-body"></div>
+  </aside>
+</div>
+<dialog class="modal" id="form-box"></dialog>
+</body>
+</html>

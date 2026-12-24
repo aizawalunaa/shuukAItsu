@@ -1,0 +1,50 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "dang",
+  "viec",
+  "noi_dung"
+ ],
+ "properties": {
+  "dang": {
+   "type": "string",
+   "enum": [
+    "viec",
+    "xong",
+    "hoi"
+   ]
+  },
+  "viec": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "lam",
+     "so",
+     "chu"
+    ],
+    "properties": {
+     "lam": {
+      "type": "string",
+      "enum": [
+       "bam",
+       "dien",
+       "chon"
+      ]
+     },
+     "so": {
+      "type": "integer"
+     },
+     "chu": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "noi_dung": {
+   "type": "string"
+  }
+ }
+}

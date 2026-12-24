@@ -1,0 +1,57 @@
+# === Dữ liệu cá nhân: KHÔNG BAO GIỜ commit ===
+# scripts/check_staged.py chặn lại lần nữa, kể cả khi dùng `git add -f`.
+data/
+*.xlsx
+*.xls
+*.xlsm
+*.csv
+*.db
+*.sqlite
+*.sqlite3
+.env
+.env.*
+!.env.example
+*.log
+logs/
+.shuukatsu/
+profiles/
+scan/
+backups/
+cookies.txt
+*.har
+*.ics
+*.pem
+*.pfx
+*.key
+# Ảnh, tài liệu: thêm bằng `git add -f` nếu thật sự cần
+*.png
+*.jpg
+*.jpeg
+*.pdf
+
+# === Python ===
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+*.exe
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# === Windows ===
+Thumbs.db
+ehthumbs.db
+desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# === Editor, công cụ AI ===
+.vscode/
+.idea/
+*.swp
+.claude/

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<!-- Giả lập: trang chủ mypage sau khi đăng nhập. Không phải trang login, mọi nút ở đây app không được bấm. -->
+<html lang="ja">
+<head><meta charset="utf-8"><title>マイページ | 株式会社サンプル</title></head>
+<body>
+<p>サンプル 太郎 さん</p>
+<h2>お知らせ</h2>
+<ul><li>2027/01/15 エントリーシート提出締切：2027/01/31 23:59</li></ul>
+<form action="/es" method="post"><button type="submit">提出</button></form>
+<form action="/seminar" method="post">
+  <button type="submit">予約</button>
+  <button type="submit">キャンセル</button>
+</form>
+<form action="/selection" method="post">
+  <button type="submit">確定</button>
+  <button type="submit">辞退</button>
+</form>
+<a href="/logout">ログアウト</a>
+</body>
+</html>

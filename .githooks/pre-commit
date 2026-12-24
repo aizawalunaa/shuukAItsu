@@ -1,0 +1,4 @@
+#!/bin/sh
+# Chặn commit dữ liệu cá nhân, mật khẩu, token. Bật bằng: git config core.hooksPath .githooks
+# Script chỉ dùng thư viện chuẩn. Không có uv thì lệnh lỗi và commit bị chặn, đúng ý muốn.
+exec uv run --no-sync python scripts/check_staged.py

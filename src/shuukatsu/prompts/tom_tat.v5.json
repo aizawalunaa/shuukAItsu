@@ -1,0 +1,185 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "tin_moi",
+  "su_kien",
+  "viec_can_lam",
+  "buoc",
+  "buoc_goc",
+  "tinh_trang",
+  "canh_bao"
+ ],
+ "properties": {
+  "tin_moi": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "y",
+     "nguon",
+     "khoi"
+    ],
+    "properties": {
+     "y": {
+      "type": "string"
+     },
+     "nguon": {
+      "type": "string"
+     },
+     "khoi": {
+      "type": "string",
+      "enum": [
+       "chung",
+       "bun",
+       "ri"
+      ]
+     }
+    }
+   }
+  },
+  "su_kien": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "goc",
+     "nguon",
+     "loai",
+     "ngay",
+     "gio",
+     "nam_suy_ra",
+     "nhom",
+     "khoi",
+     "viec",
+     "dia_diem",
+     "trung"
+    ],
+    "properties": {
+     "goc": {
+      "type": "string"
+     },
+     "nguon": {
+      "type": "string"
+     },
+     "loai": {
+      "type": "string",
+      "enum": [
+       "deadline",
+       "selection",
+       "event"
+      ]
+     },
+     "ngay": {
+      "type": "string",
+      "format": "date"
+     },
+     "gio": {
+      "type": "string",
+      "pattern": "^$|^(([01][0-9]|2[0-3]):[0-5][0-9])$"
+     },
+     "nam_suy_ra": {
+      "type": "boolean"
+     },
+     "nhom": {
+      "type": "string",
+      "enum": [
+       "intern",
+       "senko",
+       "seminar",
+       "other"
+      ]
+     },
+     "khoi": {
+      "type": "string",
+      "enum": [
+       "chung",
+       "bun",
+       "ri"
+      ]
+     },
+     "viec": {
+      "type": "string"
+     },
+     "dia_diem": {
+      "type": "string"
+     },
+     "trung": {
+      "type": "integer"
+     }
+    }
+   }
+  },
+  "viec_can_lam": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "viec",
+     "goc",
+     "nguon",
+     "khoi"
+    ],
+    "properties": {
+     "viec": {
+      "type": "string"
+     },
+     "goc": {
+      "type": "string"
+     },
+     "nguon": {
+      "type": "string"
+     },
+     "khoi": {
+      "type": "string",
+      "enum": [
+       "chung",
+       "bun",
+       "ri"
+      ]
+     }
+    }
+   }
+  },
+  "buoc": {
+   "type": "string",
+   "enum": [
+    "khong_ro",
+    "entry",
+    "es",
+    "test",
+    "interview",
+    "offer",
+    "closed"
+   ]
+  },
+  "buoc_goc": {
+   "type": "string"
+  },
+  "tinh_trang": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "bun",
+    "ri"
+   ],
+   "properties": {
+    "bun": {
+     "type": "string"
+    },
+    "ri": {
+     "type": "string"
+    }
+   }
+  },
+  "canh_bao": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  }
+ }
+}

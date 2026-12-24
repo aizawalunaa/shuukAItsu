@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="ja"><meta charset="utf-8"><title>新規登録</title>
+<!-- Tự viết, kiểu mới dùng div và label. Không phải HTML của site thật. -->
+<form method="post" action="/confirm">
+<h2>お名前・ご連絡先</h2>
+<div class="row"><div class="label">ニックネーム</div><div><input name="nick"></div></div>
+<div class="row"><div class="label">好きな言葉</div><div><input name="word"></div></div>
+<div class="row"><div class="label">お名前（漢字）</div><div class="two"><input name="n1" placeholder="山田"><input name="n2" placeholder="太郎"></div></div>
+<div class="row"><div class="label">ふりがな</div><div class="two"><input name="n3" placeholder="やまだ"><input name="n4" placeholder="たろう"></div></div>
+<div class="row"><label for="rn">氏名（ローマ字）</label><input id="rn" name="roman"></div>
+<div class="row"><label for="bd">生年月日</label><input id="bd" type="date" name="birth"></div>
+<div class="row"><label for="ml">メールアドレス</label><input id="ml" type="email" name="mail"></div>
+<div class="row"><label for="tl">電話番号</label><input id="tl" type="tel" name="tel" placeholder="例）09012345678 ハイフンなし"></div>
+<h2>現住所</h2>
+<div class="row"><label for="zp">郵便番号</label><input id="zp" name="zip"></div>
+<div class="row"><label for="ad1">住所1</label><input id="ad1" name="ad1"></div>
+<div class="row"><label for="ad2">住所2</label><input id="ad2" name="ad2"></div>
+<h2>学校情報</h2>
+<div class="row"><label for="st">学校区分</label><select id="st" name="stype"><option value="">選択</option><option>大学院(博士)</option><option>大学院(修士)</option><option>大学</option></select></div>
+<div class="row"><label for="sc">大学名</label><input id="sc" name="school"></div>
+<div class="row"><label for="fc">学部・研究科</label><input id="fc" name="faculty"></div>
+<div class="row"><label for="dp">学科・専攻</label><input id="dp" name="dept"></div>
+<div class="row"><label for="gr">卒業予定年月</label><select id="gr" name="grad"><option value="">選択</option><option>2027年3月</option><option>2028年3月</option><option>2028年9月</option></select></div>
+<div class="row"><label for="pr">自己PR</label><textarea id="pr" name="pr"></textarea></div>
+<button type="submit" name="go">次へ</button>
+</form></html>

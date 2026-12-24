@@ -1,0 +1,4 @@
+* text=auto
+# Hook chạy bằng sh của Git for Windows, CRLF sẽ làm hỏng.
+.githooks/* text eol=lf
+*.bat text eol=crlf

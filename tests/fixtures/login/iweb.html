@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><meta charset="utf-8"><title>株式会社サンプル 新卒マイページ</title>
+<script>function loginSubmit() { document.formLogin.submit(); }</script></head>
+<body>
+<h2>ログイン</h2>
+<form id="formLogin" name="formLogin" action="/sample2028/applicant/login/check" method="post">
+  <input type="hidden" name="entrycd" value="" id="entrycd">
+  <dl class="login_inputArea"><dt>ID</dt>
+    <dd><input type="text" name="gksid" id="gksid" value="" autocomplete="off" class="input_tag_Area"></dd></dl>
+  <dl class="login_inputArea password"><dt>PASSWORD</dt>
+    <dd><input type="password" name="gkspw" id="!gkspw" value="" autocomplete="off" class="input_tag_Area"></dd></dl>
+  <p><input type="button" name="login" id="loginbtn" class="btn_submit login" value="ログイン" onclick="javascript:loginSubmit();" data-test="login"></p>
+  <input type="checkbox" name="keeploginID_check" id="at_chk" value="1"><label for="at_chk">ログイン情報(ＩＤ)を保存する</label>
+  <input type="hidden" name="pra" value="dummy-pra">
+</form>
+<a href="#">ID・PASSWORDを忘れた方はこちら</a>
+<form id="formEntry" name="formEntry" action="/sample2028/applicant/recruitment/index" method="post">
+  <input type="button" name="login" id="first_access" class="btn_submit first_access" value="新規登録" onclick="document.formEntry.submit();">
+</form>
+</body>
+</html>

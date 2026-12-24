@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="ja"><meta charset="utf-8"><title>会員登録</title>
+<!-- Tự viết, kiểu bảng cũ. Không phải HTML của site thật. -->
+<h1>プレエントリー登録</h1><p>以下の項目を入力してください。</p>
+<form method="post" action="/confirm">
+<table>
+<tr><th>氏名 <span>必須</span></th><td>姓 <input name="k1"> 名 <input name="k2"> （全角）</td></tr>
+<tr><th>フリガナ <span>必須</span></th><td>セイ <input name="k3"> メイ <input name="k4"> （全角カナ）</td></tr>
+<tr><th>生年月日</th><td><select name="y"><option value="">--</option><option>2002</option><option>2003</option></select>年
+ <select name="m"><option value="">--</option><option>1</option><option>4</option><option>14</option></select>月
+ <select name="d"><option value="">--</option><option>1</option><option>15</option></select>日</td></tr>
+<tr><th>性別</th><td><label><input type="radio" name="sex" value="1">男性</label><label><input type="radio" name="sex" value="2">女性</label></td></tr>
+<tr><th rowspan="4">現住所</th><th>郵便番号</th><td><input name="z1" maxlength="3">-<input name="z2" maxlength="4"> <button type="button" id="lookup">住所検索</button></td></tr>
+<tr><th>都道府県</th><td><select name="pref"><option value="">選択してください</option><option>北海道</option><option>東京都</option><option>大阪府</option><option>京都府</option></select></td></tr>
+<tr><th>市区町村・番地</th><td><input name="addr1">（全角）</td></tr>
+<tr><th>建物名・部屋番号</th><td><input name="addr2"></td></tr>
+<tr><th rowspan="2">休暇中の連絡先</th><th>郵便番号</th><td><input name="hz1" maxlength="3">-<input name="hz2" maxlength="4"></td></tr>
+<tr><th>住所</th><td><input name="haddr"></td></tr>
+<tr><th>電話番号</th><td><input name="t1" size="4">-<input name="t2" size="4">-<input name="t3" size="4"></td></tr>
+<tr><th>携帯電話番号</th><td><input name="mob" maxlength="11"> ※ハイフンなし</td></tr>
+<tr><th>メールアドレス</th><td><input name="mail"></td></tr>
+<tr><th>メールアドレス（確認）</th><td><input name="mail2"></td></tr>
+<tr><th>緊急連絡先 電話番号</th><td><input name="emergency"></td></tr>
+<tr><th>志望職種</th><td><input name="wish"></td></tr>
+<tr><th>パスワード</th><td><input type="password" name="new1"></td></tr>
+<tr><th>パスワード（確認）</th><td><input type="password" name="new2"></td></tr>
+<tr><th>規約</th><td><label><input type="checkbox" name="agree">同意する</label></td></tr>
+</table>
+<input type="submit" name="next" value="確認画面へ"><input type="submit" name="cancel" value="キャンセル">
+</form></html>

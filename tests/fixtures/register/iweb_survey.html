@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="ja"><meta charset="utf-8"><title>新規登録</title>
+<!-- Dựng lại theo cấu trúc trang アンケート của i-web (2026-12-24). Không có tên công ty. -->
+<style>.jqTransformHidden { display: none } a { display: inline-block; width: 18px; height: 18px }</style>
+<h1>アンケート</h1><p>全ての入力に対して半角カナ文字を使用しないでください。</p>
+<form name="form1" method="post" action="/confirm">
+<dl class="formbox"><dt><span class="inportant">◆</span>きっかけ</dt>
+<dd><p>上位3つを選択ください。</p><label for="text">1番目のきっかけ：</label><div class="jqTransformSelectWrapper"><div><span>-▼-</span><a href="#"></a></div><ul style="display:none"></ul><select name="why" class="jqTransformHidden"><option value="">-▼-</option><option value="ナビサイト（その他）">ナビサイト（その他）</option><option value="紹介（大学の先輩）">紹介（大学の先輩）</option><option value="オンライン説明会">オンライン説明会</option></select></div></dd></dl>
+<dl class="formbox"><dt>参加した説明会</dt>
+<dd>※日付 開催会社 イベント名がわかるように記載ください。<br><span><div class="jqTransformInputWrapper"><div><div><input type="text" name="event"></div></div></div></span></dd></dl>
+<dl class="formbox"><dt>その他きっかけ</dt>
+<dd><span></span><span><table class="jqTransformTextarea"><tbody><tr><td></td><td></td><td></td></tr><tr><td></td><td><div><textarea name=why2></textarea></div></td><td></td></tr><tr><td></td><td></td><td></td></tr></tbody></table></span><span><input type="button" value="入力文字数確認" onclick="window.pressed = 1"></span></dd></dl>
+<dl class="formbox"><dt><span class="inportant">◆</span>当社を知った時期</dt>
+<dd><span><ul><li><span class="jqTransformRadioWrapper"><a href="#" class="jqTransformRadio"></a><input type="radio" name="when" value="就職活動を始めてから" class="jqTransformHidden"></span>
+<label for="text">就職活動を始めてから</label></li>
+<li><span class="jqTransformRadioWrapper"><a href="#" class="jqTransformRadio"></a><input type="radio" name="when" value="高校生の時" class="jqTransformHidden"></span>
+<label for="text">高校生の時</label></li>
+</ul></span><span><input type="button" value="リセット" onclick="window.pressed = 1"></span></dd></dl>
+<dl class="formbox"><dt><span class="inportant">◆</span>職種選択</dt>
+<dd>いずれかを選択ください。<span><ul><li><span class="jqTransformRadioWrapper"><a href="#" class="jqTransformRadio"></a><input type="radio" name="job" value="事務職" class="jqTransformHidden"></span>
+<label for="text">事務職</label></li>
+<li><span class="jqTransformRadioWrapper"><a href="#" class="jqTransformRadio"></a><input type="radio" name="job" value="技術職" class="jqTransformHidden"></span>
+<label for="text">技術職</label></li>
+</ul></span><span><input type="button" value="リセット" onclick="window.pressed = 1"></span></dd></dl>
+<dl class="formbox"><dt><span class="inportant">◆</span>学校区分</dt>
+<dd><span><ul><li><span class="jqTransformRadioWrapper"><a href="#" class="jqTransformRadio"></a><input type="radio" name="stype" value="大学" class="jqTransformHidden"></span>
+<label for="text">大学</label></li>
+<li><span class="jqTransformRadioWrapper"><a href="#" class="jqTransformRadio"></a><input type="radio" name="stype" value="大学院（修士）" class="jqTransformHidden"></span>
+<label for="text">大学院（修士）</label></li>
+<li><span class="jqTransformRadioWrapper"><a href="#" class="jqTransformRadio"></a><input type="radio" name="stype" value="大学院（博士）" class="jqTransformHidden"></span>
+<label for="text">大学院（博士）</label></li>
+</ul></span><span><input type="button" value="リセット" onclick="window.pressed = 1"></span></dd></dl>
+<dl class="formbox"><dt><span class="inportant">◆</span>学科系統</dt>
+<dd>学科系統を選択してください。<br><span><label></label><div class="jqTransformSelectWrapper"><div><span>-▼-</span><a href="#"></a></div><ul style="display:none"></ul><select name="field" class="jqTransformHidden"><option value="">-▼-</option><option value="社会・環境情報系">社会・環境情報系</option><option value="機械系">機械系</option><option value="電気・電子系">電気・電子系</option><option value="情報系">情報系</option><option value="その他理系">その他理系</option></select></div></span></dd></dl>
+<dl class="formbox"><dt><span class="inportant">◆</span>通っているキャンパス</dt>
+<dd>（例：○○キャンパス）<br><span><div class="jqTransformInputWrapper"><div><div><input type="text" name="campus"></div></div></div></span></dd></dl>
+<dl class="formbox"><dt>研究内容</dt>
+<dd>研究室での研究テーマと、概要について教えてください。（200文字以内）<br>※【技術職】を選択した方は必須<br><span></span><span><table class="jqTransformTextarea"><tbody><tr><td></td><td></td><td></td></tr><tr><td></td><td><div><textarea name=research></textarea></div></td><td></td></tr><tr><td></td><td></td><td></td></tr></tbody></table></span><span><input type="button" value="入力文字数確認" onclick="window.pressed = 1"></span></dd></dl>
+<dl class="formbox"><dt><span class="inportant">◆</span>高校名</dt>
+<dd>正式名称で記載してください。※50文字以内<br><span><div class="jqTransformInputWrapper"><div><div><input type="text" name="hs"></div></div></div></span></dd></dl>
+<dl class="formbox"><dt><span class="inportant">◆</span>高校（在籍期間）</dt>
+<dd><span><label for="text">入学</label>
+<div class="jqTransformSelectWrapper"><div><span>-▼-</span><a href="#"></a></div><ul style="display:none"></ul><select name="h1" class="jqTransformHidden"><option value="">-▼-</option><option value="2005">2005</option><option value="2006">2006</option><option value="2007">2007</option><option value="2008">2008</option><option value="2009">2009</option><option value="2010">2010</option><option value="2011">2011</option><option value="2012">2012</option><option value="2013">2013</option><option value="2014">2014</option><option value="2015">2015</option><option value="2016">2016</option><option value="2017">2017</option><option value="2018">2018</option><option value="2019">2019</option><option value="2020">2020</option><option value="2021">2021</option><option value="2022">2022</option><option value="2023">2023</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option></select></div>
+<label for="text">年</label>
+<div class="jqTransformSelectWrapper"><div><span>-▼-</span><a href="#"></a></div><ul style="display:none"></ul><select name="h2" class="jqTransformHidden"><option value="">-▼-</option><option value="01">01</option><option value="02">02</option><option value="03">03</option><option value="04">04</option><option value="05">05</option><option value="06">06</option><option value="07">07</option><option value="08">08</option><option value="09">09</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select></div>
+<label for="text">月</label>
+<br><label for="text">卒業</label>
+<div class="jqTransformSelectWrapper"><div><span>-▼-</span><a href="#"></a></div><ul style="display:none"></ul><select name="h3" class="jqTransformHidden"><option value="">-▼-</option><option value="2005">2005</option><option value="2006">2006</option><option value="2007">2007</option><option value="2008">2008</option><option value="2009">2009</option><option value="2010">2010</option><option value="2011">2011</option><option value="2012">2012</option><option value="2013">2013</option><option value="2014">2014</option><option value="2015">2015</option><option value="2016">2016</option><option value="2017">2017</option><option value="2018">2018</option><option value="2019">2019</option><option value="2020">2020</option><option value="2021">2021</option><option value="2022">2022</option><option value="2023">2023</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option></select></div>
+<label for="text">年</label>
+<div class="jqTransformSelectWrapper"><div><span>-▼-</span><a href="#"></a></div><ul style="display:none"></ul><select name="h4" class="jqTransformHidden"><option value="">-▼-</option><option value="01">01</option><option value="02">02</option><option value="03">03</option><option value="04">04</option><option value="05">05</option><option value="06">06</option><option value="07">07</option><option value="08">08</option><option value="09">09</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select></div>
+<label for="text">月</label>
+</span></dd></dl>
+<dl class="formbox"><dt><span class="inportant">◆</span>障がい者手帳の有無</dt>
+<dd><span><ul><li><span class="jqTransformRadioWrapper"><a href="#" class="jqTransformRadio"></a><input type="radio" name="handicap" value="無" class="jqTransformHidden"></span>
+<label for="text">無</label></li>
+<li><span class="jqTransformRadioWrapper"><a href="#" class="jqTransformRadio"></a><input type="radio" name="handicap" value="有（または、取得予定）" class="jqTransformHidden"></span>
+<label for="text">有（または、取得予定）</label></li>
+</ul></span><span><input type="button" value="リセット" onclick="window.pressed = 1"></span></dd></dl>
+<dl class="formbox"><dt>障がいの内容、等級</dt>
+<dd>（200文字以内）<br><span></span><span><table class="jqTransformTextarea"><tbody><tr><td></td><td></td><td></td></tr><tr><td></td><td><div><textarea name=handicap2></textarea></div></td><td></td></tr><tr><td></td><td></td><td></td></tr></tbody></table></span><span><input type="button" value="入力文字数確認" onclick="window.pressed = 1"></span></dd></dl>
+</form>
+<p><a title="次へ" href="JavaScript:document.form1.submit()">次へ</a></p></html>

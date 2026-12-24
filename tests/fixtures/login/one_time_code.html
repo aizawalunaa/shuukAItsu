@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<!-- Giả lập: bước nhập mã xác minh sau khi login. Không có ô mật khẩu, app không được điền hay bấm gì. -->
+<html lang="ja">
+<head><meta charset="utf-8"><title>認証コード入力 | 株式会社サンプル</title></head>
+<body>
+<p>ご登録のメールアドレスに認証コードを送信しました。</p>
+<form action="/verify" method="post">
+  <label for="code">認証コード</label><input type="text" id="code" name="code" inputmode="numeric">
+  <button type="submit">送信</button>
+</form>
+</body>
+</html>

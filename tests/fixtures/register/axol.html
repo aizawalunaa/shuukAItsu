@@ -1,0 +1,246 @@
+<!DOCTYPE html><html lang="ja"><meta charset="utf-8"><title>登録フォーム</title>
+<!-- Theo khung của form AXOL, đã bỏ tên công ty và mọi giá trị. -->
+<style>[hidden] { display: none !important }</style>
+<form name="form1" autocomplete="off">
+<section>
+<h2 class="form__title">基本情報</h2>
+<div class="form__wrap">
+<div class="form__item" role="group">
+<div id="item_kanji" class="form__item__title__wrap">
+<div class="form__item__title">漢字氏名</div></div>
+<div class="need__item">
+<strong class="mark">必須</strong></div>
+<div class="form__item__group type__name fb_checkpoint">
+<label>
+<span>漢字姓</span>
+<input type="text" name="kanji_sei" placeholder="漢字姓"></label>
+<label>
+<span>漢字名</span>
+<input type="text" name="kanji_na" placeholder="漢字名"></label></div></div>
+<div class="form__item" role="group">
+<div id="item_kana" class="form__item__title__wrap">
+<div class="form__item__title">カナ氏名</div></div>
+<div class="need__item">
+<strong class="mark">必須</strong></div>
+<div class="form__item__group type__name fb_checkpoint">
+<label>
+<span>カナ姓</span>
+<input type="text" name="kana_sei" placeholder="カナ姓"></label>
+<label>
+<span>カナ名</span>
+<input type="text" name="kana_na" placeholder="カナ名"></label></div></div>
+<div class="form__item" role="group">
+<div id="item_tel" class="form__item__title__wrap">
+<div class="form__item__title">電話番号</div></div>
+<div class="need__item">
+<strong class="mark">必須</strong></div>
+<div class="form__item__multi">
+<div class="notice__wrap">
+<p class="notice__example">
+<span>▼</span>自宅電話番号・携帯電話番号のいずれかを必ずご記入ください。</p>
+<label>
+<input type="checkbox" name="kaigaig">
+<span>日本国外の場合</span></label></div>
+<div class="form__item item__input">
+<div class="form__item__title__wrap">
+<div id="title_telg" class="form__item__title">自宅電話番号</div></div>
+<div class="form__item__group tel__style" role="group">
+<p id="caption_telg" class="caption__text">（半角） 例：03-****-XXXX</p>
+<div class="jsJushoKaigaiG jusho__kaigai__g type__tel fb_checkpoint" hidden>
+<input type="text" name="telg_kaigai" placeholder="自宅電話番号"></div>
+<div class="jsJushoJapanG type__tel fb_checkpoint">
+<span name="telg">
+<input type="text" name="telg_h" aria-label="市外局番">-
+<input type="text" name="telg_m" aria-label="市内局番">-
+<input type="text" name="telg_l" aria-label="加入者番号"></span></div></div></div>
+<div class="form__item item__input">
+<div class="form__item__title__wrap">
+<div id="title_keitai" class="form__item__title">携帯電話番号</div></div>
+<div class="form__item__group tel__style" role="group">
+<p id="caption_keitai" class="caption__text">（半角） 例：090-****-XXXX</p>
+<div class="jsJushoKaigaiG jusho__kaigai__g type__tel fb_checkpoint" hidden>
+<input type="text" name="keitai_kaigai" placeholder="携帯電話番号"></div>
+<div class="jsJushoJapanG type__tel fb_checkpoint">
+<span name="keitai">
+<input type="text" name="keitai_h" aria-label="携帯電話識別番号">-
+<input type="text" name="keitai_m" aria-label="事業者識別番号">-
+<input type="text" name="keitai_l" aria-label="加入者番号"></span></div></div></div></div></div>
+<div class="form__item" role="group">
+<div id="item_email" class="form__item__title__wrap">
+<div class="form__item__title">メールアドレス</div></div>
+<div class="need__item">
+<strong class="mark">必須</strong></div>
+<div class="form__item__group type__e-mail fb_checkpoint">
+<div id="caption_email">
+<p class="normal__text">入力ミス防止のため同じメールアドレスを２度ご記入ください。</p>
+<p class="support__text">携帯電話のメールアドレスはご遠慮ください。</p></div>
+<div class="mail__double">
+<label>
+<span>メールアドレス</span>
+<input type="text" name="email" placeholder="メールアドレス"></label>
+<label>
+<span>確認用</span>
+<input type="text" name="email2" placeholder="確認用"></label></div></div></div></div></section>
+<section>
+<h2 class="form__title">学校情報</h2>
+<div class="form__wrap">
+<div class="jsAxolSchool_wrap">
+<div class="form__item jsAxolSchool_scroll_top" role="radiogroup">
+<div id="schooltop-label" class="form__item__title__wrap">
+<div class="form__item__title">学校区分</div></div>
+<div class="need__item">
+<strong class="mark">必須</strong></div>
+<div class="form__item__group type__section fb_checkpoint fb_checked fb_success">
+<div class="jsAxolSchool_search_params_active search_params_active">
+<label>
+<input type="radio" name="kubun" value="0">
+<span>大学院</span></label>
+<label>
+<input type="radio" name="kubun" value="1">
+<span>大学</span></label>
+<label>
+<input type="radio" name="kubun" value="2">
+<span>短期大学</span></label>
+<label>
+<input type="radio" name="kubun" value="3">
+<span>高等専門学校</span></label>
+<label>
+<input type="radio" name="kubun" value="4">
+<span>専門学校</span></label></div>
+<p class="caption__text jsAxolSchool_kubun_caption" hidden>変更する場合は学校名の頭文字にある「条件変更」ボタンを押してください。</p></div></div>
+<div class="form__item jsAxolSchool_scroll_kubun" role="radiogroup">
+<div id="schoolkubun-label" class="form__item__title__wrap">
+<div class="form__item__title">設置区分</div></div>
+<div class="need__item">
+<strong class="mark">必須</strong></div>
+<div class="form__item__group type__set fb_checkpoint">
+<div class="jsAxolSchool_search_params_active search_params_active">
+<label>
+<input type="radio" name="kokushi" value="0">
+<span>国立</span></label>
+<label>
+<input type="radio" name="kokushi" value="1">
+<span>公立</span></label>
+<label>
+<input type="radio" name="kokushi" value="2">
+<span>私立</span></label>
+<label>
+<input type="radio" name="kokushi" value="3">
+<span>日本国外</span></label></div>
+<p class="caption__text jsAxolSchool_kubun_caption" hidden>変更する場合は学校名の頭文字にある「条件変更」ボタンを押してください。</p></div></div>
+<div class="form__item jsAxolSchool_degree_wrap">
+<div id="schooldegree-label" class="form__item__title__wrap">
+<div class="form__item__title">学位</div></div>
+<div class="need__item">
+<strong class="mark" hidden>必須</strong></div>
+<div class="form__item__group type__degree fb_checkpoint">
+<div class="jsAxolSchool_search_params_active search_params_active" hidden>
+<label>
+<input type="radio" name="degree" value="0">
+<span>修士</span></label>
+<label>
+<input type="radio" name="degree" value="1">
+<span>博士</span></label></div>
+<div class="support__text jsAxolSchool_degree_caption">※学位の選択は、大学院（国立・公立・私立）の方のみ対象です。</div>
+<div class="caption__text jsAxolSchool_kubun_caption" hidden>変更する場合は学校名の頭文字にある「条件変更」ボタンを押してください。</div></div></div>
+<div class="form__item jsAxolSchool_freeze_scroll_top" role="group">
+<div id="school_head-text" class="form__item__title__wrap">
+<div class="form__item__title">学校名の頭文字</div></div>
+<div class="need__item">
+<strong class="mark">必須</strong></div>
+<div class="form__item__group type__school__head fb_checkpoint">
+<p id="school_initial_hint" class="caption__text">（全角カタカナ１文字＜濁点含む＞、日本国外の場合は空欄）</p>
+<div class="school__head__wrap">
+<div class="jsAxolSchool_search_params_active search_params_active">
+<label>
+<span class="sr-only">学校名の頭文字</span>
+<input type="text" name="initial"></label>
+<span id="school_search_caption" class="sr-only">ボタンをクリックすると下に検索結果が表示されます</span>
+<input id="jsAxolSchool_dcd_search" class="btn sm other" type="button" value="学校検索"></div>
+<input id="jsAxolSchool_dcd_search_edit" class="btn sm other" type="button" aria-label="条件変更" value="条件変更" hidden></div></div></div>
+<div class="form__item" role="group">
+<div id="school_name-label" class="form__item__title__wrap">
+<div class="form__item__title">学校</div></div>
+<div class="need__item">
+<strong class="mark">必須</strong></div>
+<div class="form__item__group type__school fb_checkpoint fb_checked fb_alert">
+<div class="jsAxolSchool_d_line caption__text">（上記より学校を検索してください。）</div>
+<div class="jsAxolSchool_d_line_active school__list__wrap" hidden>
+<p id="caption_dcd" class="caption__text">リストに学校が表示されない場合は（リストにない学校）を選択してください。</p>
+<p class="caption__text sr-only">学校を選択すると、学部・学科の欄が表示されます。</p>
+<p class="caption__text sr-only">リストにない学校を選択すると、学校名の入力欄が表示されます。</p>
+<label>
+<span class="sr-only">学校のリスト</span>
+<span class="select_wrap">
+<select id="dcd" name="dcd"><option value="">（選択してください）</option></select></span></label>
+<label class="jsAxolSchool_dbk_text_wrap" hidden>
+<span class="sr-only">学校名を入力してください。</span>
+<input type="text" name="dname" placeholder="学校"></label></div></div></div>
+<div class="form__item jsAxolSchool_bk_wrap" role="group" hidden>
+<div id="school_Bname-label" class="form__item__title__wrap">
+<div class="form__item__title">学部</div></div>
+<div class="need__item">
+<strong class="mark">必須</strong></div>
+<div class="form__item__group">
+<div class="jsAxolSchool_dbk_select_wrap fb_checkpoint fb_checked fb_success">
+<span class="select_wrap">
+<select id="bcd" name="bcd"><option value="">（選択してください）</option></select></span></div>
+<div class="jsAxolSchool_dbk_text_wrap fb_checkpoint" hidden>
+<input type="text" name="bname" placeholder="学部"></div></div></div>
+<div class="form__item jsAxolSchool_bk_wrap" role="group" hidden>
+<div id="school_Kname-label" class="form__item__title__wrap">
+<div class="form__item__title">学科</div></div>
+<div class="need__item">
+<strong class="mark">必須</strong></div>
+<div class="form__item__group">
+<div class="jsAxolSchool_dbk_select_wrap fb_checkpoint fb_checked fb_success">
+<span class="select_wrap">
+<select id="paxcd" name="paxcd"><option value="">（選択してください）</option></select></span></div>
+<div class="jsAxolSchool_dbk_text_wrap fb_checkpoint" hidden>
+<input type="text" name="kname" placeholder="学科"></div></div></div>
+<div class="form__item jsAxolSchool_gakkeiself_wrap" role="group">
+<div id="item_gakkeiself" class="form__item__title__wrap">
+<div class="form__item__title jsTitleGakkeiSelf">学科系統</div></div>
+<div class="need__item">
+<strong class="mark">必須</strong></div>
+<div class="jsAxolSchool_gakkeiself form__item__group type__gakkeiself fb_checkpoint">
+<div class="jsAxolSchool_d_line caption__text">（上記より学校を検索してください。）</div>
+<div class="jsAxolSchool_d_line_active search_params_active" hidden>
+<span class="select_wrap">
+<select id="gakkei_self" name="gakkei_self"><option value="">（選択してください）</option></select></span>
+<button class="btn sm other jsAxolSchool_gakkei_auto" type="button">学科から自動選択</button></div></div></div></div></div></section>
+<button type="submit" name="submit">次の画面に進む</button></form>
+<script>
+// Phần động, viết lại theo cách trang thật chạy: 学科 khóa tới khi chọn 学部, nạp xong thì mất dòng trống
+const $ = (q) => document.querySelector(q);
+const clear = (name) => { $(`[name=${name}]`).length = 1; };
+const add = (name, list) => list.forEach(([text, value, code]) => {
+  const option = new Option(text, value);
+  if (code) option.dataset.gakkei = code;
+  $(`[name=${name}]`).add(option);
+});
+$("[name=paxcd]").disabled = true;
+document.addEventListener("change", ({ target }) => {
+  if (/kubun|kokushi/.test(target.name)) {
+    const on = $("[name=kubun]").checked && $("[name=kokushi]:checked");
+    $(".jsAxolSchool_degree_wrap .search_params_active").hidden = !on;
+  }
+  if (target.name === "dcd") setTimeout(() => {
+    document.querySelectorAll(".jsAxolSchool_bk_wrap").forEach((el) => { el.hidden = false; });
+    add("bcd", [["理工学研究科", "1"], ["工学研究科（博士前期課程）", "2"], ["研究科不明", "9998"]]);
+  }, 200);
+  if (target.name === "bcd") {
+    $("[name=paxcd]").length = 0;
+    add("paxcd", [["機械専攻", "11", "321"], ["情報専攻", "12", "331"], ["課程不明", "19", "399"]]);
+    $("[name=paxcd]").disabled = false;
+  }
+});
+$("#jsAxolSchool_dcd_search").addEventListener("click", () => {
+  document.querySelectorAll(".search_params_active:not(.jsAxolSchool_d_line_active)").forEach((el) => { el.hidden = true; });
+  document.querySelectorAll(".jsAxolSchool_d_line_active").forEach((el) => { el.hidden = false; });
+  clear("dcd"); clear("gakkei_self");
+  add("dcd", [["見本女子大学", "1"], ["見本大学", "2"], ["（リストにない学校）", "9992"]]);
+  add("gakkei_self", [["院／機械系", "321"], ["院／情報工学系", "331"], ["院／数学・情報科学系", "337"], ["院／課程不明", "399"]]);
+});
+</script>
+</html>

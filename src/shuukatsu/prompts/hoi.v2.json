@@ -1,0 +1,32 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "trich",
+  "tra_loi"
+ ],
+ "properties": {
+  "trich": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "goc",
+     "nguon"
+    ],
+    "properties": {
+     "goc": {
+      "type": "string"
+     },
+     "nguon": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "tra_loi": {
+   "type": "string"
+  }
+ }
+}

@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ja">
+<meta charset="utf-8">
+<!-- Trang 初回ログイン回答 của AXOL (/mypage/mast), theo mẫu thật ngày 2026-12-24, đã bỏ mọi giá trị -->
+<title>初回ログイン回答</title>
+<main id="main__contents" class="main main__contents">
+<h1 id="contents__title" class="contents__title">初回ログイン回答</h1>
+<div class="contents">
+<div class="top__text">ページの案内に従い、入力・選択してください。</div>
+<form name="form1" autocomplete="off">
+<section>
+<h2 class="form__title">基本情報</h2>
+<div class="form__wrap">
+<div class="form__item" role="group">
+<div id="item_kanji" class="form__item__title__wrap">
+<div class="form__item__title">漢字氏名</div></div>
+<div class="need__item">
+<strong class="mark">必須</strong></div>
+<div class="form__item__group type__name">
+<label>
+<span>漢字姓</span>
+<input type="text" name="kanji_sei" placeholder="漢字姓"></label>
+<label>
+<span>漢字名</span>
+<input type="text" name="kanji_na" placeholder="漢字名"></label>
+<div class="fb_ownAlertStrs" role="alert"></div></div></div>
+<div class="form__item" role="group">
+<div id="item_kana" class="form__item__title__wrap">
+<div class="form__item__title">カナ氏名</div></div>
+<div class="need__item">
+<strong class="mark">必須</strong></div>
+<div class="form__item__group type__name">
+<label>
+<span>カナ姓</span>
+<input type="text" name="kana_sei" placeholder="カナ姓"></label>
+<label>
+<span>カナ名</span>
+<input type="text" name="kana_na" placeholder="カナ名"></label>
+<div class="fb_ownAlertStrs" role="alert"></div></div></div>
+<div class="form__item" role="group">
+<div id="item_birth" class="form__item__title__wrap">
+<div class="form__item__title">生年月日</div></div>
+<div class="need__item">
+<strong class="mark">必須</strong></div>
+<div class="form__item__group type__birth">
+<p class="caption__text"></p>
+<span name="birth">
+<label class="select_wrap">
+<span class="sr-only">年</span>
+<select class="fb_dateElement_Y" name="birth_Y"><option value="">--</option><option value="1">1998</option><option value="2">1999</option><option value="3">2000</option><option value="4">2001</option><option value="5">2002</option><option value="6">2003</option><option value="7">2004</option><option value="8">2005</option><option value="9">2006</option><option value="10">2007</option></select></label>
+<span>年</span>
+<label class="select_wrap">
+<span class="sr-only">月</span>
+<select class="fb_dateElement_m" name="birth_m"><option value="">--</option><option value="1">01</option><option value="2">02</option><option value="3">03</option><option value="4">04</option><option value="5">05</option><option value="6">06</option><option value="7">07</option><option value="8">08</option><option value="9">09</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select></label>
+<span>月</span>
+<label class="select_wrap">
+<span class="sr-only">日</span>
+<select class="fb_dateElement_d" name="birth_d"><option value="">--</option><option value="1">01</option><option value="2">02</option><option value="3">03</option><option value="4">04</option><option value="5">05</option><option value="6">06</option><option value="7">07</option><option value="8">08</option><option value="9">09</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option></select></label>
+<span>日</span></span>
+<div class="fb_ownAlertStrs" role="alert"></div></div></div>
+<div class="form__item" role="group">
+<div id="item_jushog" class="form__item__title__wrap">
+<div class="form__item__title">現住所</div></div>
+<div class="need__item">
+<strong class="mark">必須</strong></div>
+<div class="form__item__multi jusho_g">
+<div class="notice__wrap">
+<p id="notice_kaigaig" class="notice__example">日本国外の場合はチェックしてください。
+<br>（海外向け入力欄が表示されます）</p>
+<label>
+<input type="checkbox" name="kaigaig">
+<span>日本国外の場合</span></label></div>
+<div class="form__item item__input">
+<div class="form__item__title__wrap">
+<div id="title_yubing" class="form__item__title">郵便番号</div>
+<strong class="need__sub">必須</strong></div>
+<div class="form__item__group">
+<div class="jsJushoKaigaiG type__postal kaigai__g" hidden>
+<input type="text" name="yubing_kaigai" placeholder="郵便番号">
+<div class="fb_ownAlertStrs" role="alert"></div></div>
+<div class="jsJushoJapanG type__postal" role="group">
+<span name="yubing">
+<input type="text" name="yubing_h" aria-label="上3桁">-
+<input type="text" name="yubing_l" aria-label="下4桁"></span>
+<input class="btn sm other search_g" type="button" aria-label="郵便番号から検索" value="郵便番号から検索">
+<div class="fb_ownAlertStrs" role="alert">
+</div></div></div></div>
+<div class="form__item item__input">
+<div class="form__item__title__wrap">
+<div id="title_keng" class="form__item__title">都道府県</div>
+<strong class="need__sub">必須</strong></div>
+<div class="form__item__group type__prefectures">
+<span class="select_wrap">
+<select id="keng" name="keng"><option value="">（選択してください）</option><option value="1">北海道</option><option value="2">青森県</option><option value="3">岩手県</option><option value="4">宮城県</option><option value="5">秋田県</option><option value="6">山形県</option><option value="7">福島県</option><option value="8">茨城県</option><option value="9">栃木県</option><option value="10">群馬県</option><option value="11">埼玉県</option><option value="12">千葉県</option><option value="13">東京都</option><option value="14">神奈川県</option><option value="15">新潟県</option><option value="16">富山県</option><option value="17">石川県</option><option value="18">福井県</option><option value="19">山梨県</option><option value="20">長野県</option><option value="21">岐阜県</option><option value="22">静岡県</option><option value="23">愛知県</option><option value="24">三重県</option><option value="25">滋賀県</option><option value="26">京都府</option><option value="27">大阪府</option><option value="28">兵庫県</option><option value="29">奈良県</option><option value="30">和歌山県</option><option value="31">鳥取県</option><option value="32">島根県</option><option value="33">岡山県</option><option value="34">広島県</option><option value="35">山口県</option><option value="36">徳島県</option><option value="37">香川県</option><option value="38">愛媛県</option><option value="39">高知県</option><option value="40">福岡県</option><option value="41">佐賀県</option><option value="42">長崎県</option><option value="43">熊本県</option><option value="44">大分県</option><option value="45">宮崎県</option><option value="46">鹿児島県</option><option value="47">沖縄県</option><option value="48">日本国外</option></select></span>
+<div class="fb_ownAlertStrs" role="alert"></div></div></div>
+<div class="form__item item__input">
+<div class="form__item__title__wrap">
+<div id="title_jushog1" class="form__item__title">市区郡町村</div>
+<strong class="need__sub">必須</strong>
+<span id="caption_jushog1" class="caption__text"></span></div>
+<div class="form__item__group">
+<input type="text" name="jushog1" placeholder="現住所(市区郡町村)">
+<div class="fb_ownAlertStrs" role="alert">
+</div></div></div>
+<div class="form__item item__input">
+<div class="form__item__title__wrap">
+<div id="title_jushog2" class="form__item__title">町域・番地</div>
+<strong class="need__sub">必須</strong>
+<span id="caption_jushog2" class="caption__text">記入例 ３－３－３</span></div>
+<div class="form__item__group">
+<input type="text" name="jushog2" placeholder="現住所(町域・番地)">
+<div class="fb_ownAlertStrs" role="alert">
+</div></div></div>
+<div class="form__item item__input">
+<div id="title_jushog3" class="form__item__title__wrap">
+<div class="form__item__title">建物名・部屋番号</div>
+<span id="caption_jushog3" class="caption__text">記入例 〇〇〇マンション１２３号室</span></div>
+<div class="form__item__group">
+<input type="text" name="jushog3" placeholder="現住所(建物名・部屋番号)">
+<div class="fb_ownAlertStrs" role="alert"></div></div></div></div></div>
+<div class="form__item" role="group">
+<div id="item_tel" class="form__item__title__wrap">
+<div class="form__item__title">電話番号</div></div>
+<div class="need__item">
+<strong class="mark">必須</strong></div>
+<div class="form__item__multi">
+<div class="notice__wrap">
+<p class="notice__example">
+<span>▼</span>自宅電話番号・携帯電話番号のいずれかを必ずご記入ください。</p></div>
+<div class="form__item item__input">
+<div class="form__item__title__wrap">
+<div id="title_telg" class="form__item__title">自宅電話番号</div></div>
+<div class="form__item__group tel__style" role="group">
+<p id="caption_telg" class="caption__text">（半角） 例：03-****-****</p>
+<div class="jsJushoKaigaiG jusho__kaigai__g type__tel" hidden>
+<input type="text" name="telg_kaigai" placeholder="自宅電話番号">
+<div class="fb_ownAlertStrs" role="alert"></div></div>
+<div class="jsJushoJapanG type__tel">
+<span name="telg">
+<input type="text" name="telg_h" aria-label="市外局番">-
+<input type="text" name="telg_m" aria-label="市内局番">-
+<input type="text" name="telg_l" aria-label="加入者番号"></span>
+<div class="fb_ownAlertStrs" role="alert"></div></div></div></div>
+<div class="form__item item__input">
+<div class="form__item__title__wrap">
+<div id="title_keitai" class="form__item__title">携帯電話番号</div></div>
+<div class="form__item__group tel__style" role="group">
+<p id="caption_keitai" class="caption__text">（半角） 例：03-****-****</p>
+<div class="jsJushoKaigaiG jusho__kaigai__g type__tel" hidden>
+<input type="text" name="keitai_kaigai" placeholder="携帯電話番号">
+<div class="fb_ownAlertStrs" role="alert"></div></div>
+<div class="jsJushoJapanG type__tel">
+<span name="keitai">
+<input type="text" name="keitai_h" aria-label="携帯電話識別番号">-
+<input type="text" name="keitai_m" aria-label="事業者識別番号">-
+<input type="text" name="keitai_l" aria-label="加入者番号"></span>
+<div class="fb_ownAlertStrs" role="alert"></div></div></div></div></div></div>
+<div class="form__item" role="group">
+<div id="item_jushok" class="form__item__title__wrap">
+<div class="form__item__title">休暇中の連絡先</div></div>
+<div class="need__item">
+<strong class="mark">必須</strong></div>
+<div class="form__item__multi">
+<div class="notice__wrap">
+<p id="notice_jushosame" class="notice__example">現在の連絡先と同じ場合はチェックしてください。</p>
+<label>
+<input type="checkbox" name="jushosame">
+<span>現在の連絡先と同じ</span></label>
+<div class="fb_ownAlertStrs" role="alert"></div></div>
+<div class="notice__wrap jusho_k">
+<p id="notice_kaigaik" class="notice__example">日本国外の場合はチェックしてください。
+<br>（海外向け入力欄が表示されます）</p>
+<label>
+<input type="checkbox" name="kaigaik">
+<span>日本国外の場合</span></label></div>
+<div class="form__item item__input jusho_k">
+<div class="form__item__title__wrap">
+<div id="title_yubink" class="form__item__title">郵便番号</div>
+<strong class="need__sub">必須</strong></div>
+<div class="form__item__group">
+<div class="jsJushoKaigaiK kaigai__k type__postal" hidden>
+<input type="text" name="yubink_kaigai" placeholder="郵便番号">
+<div class="fb_ownAlertStrs" role="alert"></div></div>
+<div class="jsJushoJapanK type__postal" role="group">
+<span name="yubink">
+<input type="text" name="yubink_h" aria-label="上3桁">-
+<input type="text" name="yubink_l" aria-label="下4桁"></span>
+<input class="btn sm other search_k" type="button" aria-label="郵便番号から検索" value="郵便番号から検索">
+<div class="fb_ownAlertStrs" role="alert">
+</div></div></div></div>
+<div class="form__item item__input jusho_k">
+<div class="form__item__title__wrap">
+<div id="title_kenk" class="form__item__title">都道府県</div>
+<strong class="need__sub">必須</strong></div>
+<div class="form__item__group type__prefectures">
+<span class="select_wrap">
+<select id="kenk" name="kenk"><option value="">（選択してください）</option><option value="1">北海道</option><option value="2">青森県</option><option value="3">岩手県</option><option value="4">宮城県</option><option value="5">秋田県</option><option value="6">山形県</option><option value="7">福島県</option><option value="8">茨城県</option><option value="9">栃木県</option><option value="10">群馬県</option><option value="11">埼玉県</option><option value="12">千葉県</option><option value="13">東京都</option><option value="14">神奈川県</option><option value="15">新潟県</option><option value="16">富山県</option><option value="17">石川県</option><option value="18">福井県</option><option value="19">山梨県</option><option value="20">長野県</option><option value="21">岐阜県</option><option value="22">静岡県</option><option value="23">愛知県</option><option value="24">三重県</option><option value="25">滋賀県</option><option value="26">京都府</option><option value="27">大阪府</option><option value="28">兵庫県</option><option value="29">奈良県</option><option value="30">和歌山県</option><option value="31">鳥取県</option><option value="32">島根県</option><option value="33">岡山県</option><option value="34">広島県</option><option value="35">山口県</option><option value="36">徳島県</option><option value="37">香川県</option><option value="38">愛媛県</option><option value="39">高知県</option><option value="40">福岡県</option><option value="41">佐賀県</option><option value="42">長崎県</option><option value="43">熊本県</option><option value="44">大分県</option><option value="45">宮崎県</option><option value="46">鹿児島県</option><option value="47">沖縄県</option><option value="48">日本国外</option></select></span>
+<div class="fb_ownAlertStrs" role="alert"></div></div></div>
+<div class="form__item item__input jusho_k">
+<div class="form__item__title__wrap">
+<div id="title_jushok1" class="form__item__title">市区郡町村</div>
+<strong class="need__sub">必須</strong>
+<span id="caption_jushok1" class="caption__text"></span></div>
+<div class="form__item__group">
+<input type="text" name="jushok1" placeholder="休暇中の連絡先(市区郡町村)">
+<div class="fb_ownAlertStrs" role="alert">
+</div></div></div>
+<div class="form__item item__input jusho_k">
+<div class="form__item__title__wrap">
+<div id="title_jushok2" class="form__item__title">町域・番地</div>
+<strong class="need__sub">必須</strong>
+<span id="caption_jushok2" class="caption__text">記入例 ３－３－３</span></div>
+<div class="form__item__group">
+<input type="text" name="jushok2" placeholder="休暇中の連絡先(町域・番地)">
+<div class="fb_ownAlertStrs" role="alert">
+</div></div></div>
+<div class="form__item item__input jusho_k">
+<div id="title_jushok3" class="form__item__title__wrap">
+<div class="form__item__title">建物名・部屋番号</div>
+<span id="caption_jushok3" class="caption__text">記入例 〇〇〇マンション１２３号室</span></div>
+<div class="form__item__group">
+<input type="text" name="jushok3" placeholder="休暇中の連絡先(建物名・部屋番号)">
+<div class="fb_ownAlertStrs" role="alert"></div></div></div>
+<div class="form__item item__input jusho_k">
+<div class="form__item__title__wrap">
+<div id="title_telk" class="form__item__title">電話番号</div>
+<strong class="need__sub">必須</strong></div>
+<div class="form__item__group tel__style">
+<span id="caption_telk" class="caption__text">（半角） 例：03-****-****</span>
+<div class="jsJushoKaigaiK jusho__kaigai__k type__tel" role="group" hidden>
+<input type="text" name="telk_kaigai" placeholder="電話番号">
+<div class="fb_ownAlertStrs" role="alert"></div></div>
+<div class="jsJushoJapanK type__tel" role="group">
+<span name="telk">
+<input type="text" name="telk_h" aria-label="市外局番">-
+<input type="text" name="telk_m" aria-label="市内局番">-
+<input type="text" name="telk_l" aria-label="加入者番号"></span>
+<div class="fb_ownAlertStrs" role="alert">
+</div></div></div></div></div></div>
+<div class="form__item" role="group">
+<div id="item_email" class="form__item__title__wrap">
+<div class="form__item__title">メールアドレス</div></div>
+<div class="need__item">
+<strong class="mark">必須</strong></div>
+<div class="form__item__group type__e-mail">
+<div id="caption_email">
+<p class="normal__text">入力ミス防止のため同じメールアドレスを２度ご記入ください。</p>
+<p class="support__text">携帯電話のメールアドレスはご遠慮ください。</p></div>
+<div class="mail__double">
+<label>
+<span>メールアドレス</span>
+<input type="text" name="email" placeholder="メールアドレス"></label>
+<label>
+<span>確認用</span>
+<input type="text" name="email2" placeholder="確認用"></label>
+<div class="fb_ownAlertStrs" role="alert"></div></div></div></div>
+<div class="form__item" role="group">
+<div id="item_kmail" class="form__item__title__wrap">
+<div class="form__item__title">メールアドレス2</div></div>
+<div class="need__item"></div>
+<div class="form__item__group type__k-mail">
+<div id="caption_kmail">
+<p class="normal__text">入力ミス防止のため同じメールアドレスを２度ご記入ください。</p></div>
+<div class="mail__double" role="group">
+<label>
+<span>メールアドレス2</span>
+<input type="text" name="kmail" placeholder="メールアドレス2"></label>
+<label>
+<span>確認用</span>
+<input type="text" name="kmail2" placeholder="確認用"></label>
+<div class="fb_ownAlertStrs" role="alert"></div></div></div></div></div></section>
+<section>
+<h2 class="form__title">学校情報</h2>
+<div class="form__wrap">
+<div class="jsAxolSchool_wrap">
+<div class="form__item jsAxolSchool_scroll_top">
+<div id="schooltop-label" class="form__item__title__wrap">
+<div class="form__item__title">学校区分</div></div>
+<div class="need__item">
+<strong class="mark">必須</strong></div>
+<div class="form__item__group type__section">
+<div class="jsAxolSchool_search_params_active search_params_active" hidden>
+<label>
+<input type="radio" name="kubun">
+<span>大学院</span></label>
+<label>
+<input type="radio" name="kubun">
+<span>大学</span></label>
+<label>
+<input type="radio" name="kubun">
+<span>短期大学</span></label>
+<label>
+<input type="radio" name="kubun">
+<span>高等専門学校</span></label>
+<label>
+<input type="radio" name="kubun">
+<span>専門学校</span></label></div>
+<span class="_search_param_label">大学院</span>
+<p class="caption__text jsAxolSchool_kubun_caption">変更する場合は学校名の頭文字にある「条件変更」ボタンを押してください。</p>
+<div class="fb_ownAlertStrs" role="alert"></div></div></div>
+<div class="form__item jsAxolSchool_scroll_kubun">
+<div id="schoolkubun-label" class="form__item__title__wrap">
+<div class="form__item__title">設置区分</div></div>
+<div class="need__item">
+<strong class="mark">必須</strong></div>
+<div class="form__item__group type__set">
+<div class="jsAxolSchool_search_params_active search_params_active" hidden>
+<label>
+<input type="radio" name="kokushi">
+<span>国立</span></label>
+<label>
+<input type="radio" name="kokushi">
+<span>公立</span></label>
+<label>
+<input type="radio" name="kokushi">
+<span>私立</span></label>
+<label>
+<input type="radio" name="kokushi">
+<span>日本国外</span></label></div>
+<span class="_search_param_label">国立</span>
+<p class="caption__text jsAxolSchool_kubun_caption">変更する場合は学校名の頭文字にある「条件変更」ボタンを押してください。</p>
+<div class="fb_ownAlertStrs" role="alert"></div></div></div>
+<div class="form__item jsAxolSchool_degree_wrap">
+<div id="schooldegree-label" class="form__item__title__wrap">
+<div class="form__item__title">学位</div></div>
+<div class="need__item">
+<strong class="mark">必須</strong></div>
+<div class="form__item__group type__degree">
+<div class="jsAxolSchool_search_params_active search_params_active" hidden>
+<label>
+<input type="radio" name="degree">
+<span>修士</span></label>
+<label>
+<input type="radio" name="degree">
+<span>博士</span></label></div>
+<span class="_search_param_label">修士</span>
+<div class="support__text jsAxolSchool_degree_caption" hidden>※学位の選択は、大学院（国立・公立・私立）の方のみ対象です。</div>
+<div class="caption__text jsAxolSchool_kubun_caption">変更する場合は学校名の頭文字にある「条件変更」ボタンを押してください。</div>
+<div class="fb_ownAlertStrs" role="alert"></div></div></div>
+<div class="form__item jsAxolSchool_freeze_scroll_top" role="group">
+<div id="school_head-text" class="form__item__title__wrap">
+<div class="form__item__title">学校名の頭文字</div></div>
+<div class="need__item">
+<strong class="mark">必須</strong></div>
+<div class="form__item__group type__school__head">
+<p id="school_initial_hint" class="caption__text">（全角カタカナ１文字＜濁点含む＞、日本国外の場合は空欄）</p>
+<div class="school__head__wrap">
+<div class="jsAxolSchool_search_params_active search_params_active" hidden>
+<label>
+<span class="sr-only">学校名の頭文字</span>
+<input type="text" name="initial"></label>
+<span id="school_search_caption" class="sr-only">ボタンをクリックすると下に検索結果が表示されます</span>
+<input id="jsAxolSchool_dcd_search" class="btn sm other" type="button" value="学校検索" hidden></div>
+<span class="_search_param_label">ミ</span>
+<input id="jsAxolSchool_dcd_search_edit" class="btn sm other" type="button" aria-label="条件変更" value="条件変更"></div>
+<div class="fb_ownAlertStrs" role="alert"></div></div></div>
+<div class="form__item" role="group">
+<div id="school_name-label" class="form__item__title__wrap">
+<div class="form__item__title">学校</div></div>
+<div class="need__item">
+<strong class="mark">必須</strong></div>
+<div class="form__item__group type__school">
+<div class="jsAxolSchool_d_line caption__text" hidden>（上記より学校を検索してください。）</div>
+<div class="jsAxolSchool_d_line_active school__list__wrap">
+<p id="caption_dcd" class="caption__text">リストに学校が表示されない場合は（リストにない学校）を選択してください。</p>
+<p class="caption__text sr-only">学校を選択すると、学部・学科の欄が表示されます。</p>
+<p class="caption__text sr-only">リストにない学校を選択すると、学校名の入力欄が表示されます。</p>
+<label>
+<span class="sr-only">学校のリスト</span>
+<span class="select_wrap">
+<select id="dcd" name="dcd"><option value="">（選択してください）</option><option value="1" selected>見本大学</option><option value="2">ダミー大学</option><option value="3">（リストにない学校）</option></select></span></label>
+<label class="jsAxolSchool_dbk_text_wrap" hidden>
+<span class="sr-only">学校名を入力してください。</span>
+<input type="text" name="dname" placeholder="学校"></label></div>
+<div class="fb_ownAlertStrs" role="alert"></div></div></div>
+<div class="form__item jsAxolSchool_bk_wrap" role="group">
+<div id="school_Bname-label" class="form__item__title__wrap">
+<div class="form__item__title">学部</div></div>
+<div class="need__item">
+<strong class="mark">必須</strong></div>
+<div class="form__item__group">
+<div class="jsAxolSchool_dbk_select_wrap">
+<span class="select_wrap">
+<select id="bcd" name="bcd"><option value="">（選択してください）</option><option value="1" selected>工学研究科</option><option value="2">医学系研究科</option><option value="3">研究科不明</option></select></span>
+<div class="fb_ownAlertStrs" role="alert"></div></div>
+<div class="jsAxolSchool_dbk_text_wrap" hidden>
+<input type="text" name="bname" placeholder="学部">
+<div class="fb_ownAlertStrs" role="alert"></div></div></div></div>
+<div class="form__item jsAxolSchool_bk_wrap" role="group">
+<div id="school_Kname-label" class="form__item__title__wrap">
+<div class="form__item__title">学科</div></div>
+<div class="need__item">
+<strong class="mark">必須</strong></div>
+<div class="form__item__group">
+<div class="jsAxolSchool_dbk_select_wrap">
+<span class="select_wrap">
+<select id="paxcd" name="paxcd"><option value="">（選択してください）</option><option value="1" selected>情報専攻</option><option value="2">機械専攻</option><option value="3">課程不明</option></select></span>
+<div class="fb_ownAlertStrs" role="alert"></div></div>
+<div class="jsAxolSchool_dbk_text_wrap" hidden>
+<input type="text" name="kname" placeholder="学科">
+<div class="fb_ownAlertStrs" role="alert"></div></div></div></div></div>
+<div class="form__item" role="group">
+<div id="item_schoolto" class="form__item__title__wrap">
+<div class="form__item__title">卒業（予定）年月</div></div>
+<div class="need__item">
+<strong class="mark">必須</strong></div>
+<div class="form__item__group type__graduate">
+<span name="school_to">
+<label class="select_wrap">
+<span class="sr-only">年</span>
+<select class="fb_dateElement_Y" name="school_to_Y"><option value="">--</option><option value="1">2023</option><option value="2">2024</option><option value="3">2025</option><option value="4">2026</option><option value="5">2027</option><option value="6">2028</option><option value="7">2029</option><option value="8">2030</option></select></label>
+<span>年</span>
+<label class="select_wrap">
+<span class="sr-only">月</span>
+<select class="fb_dateElement_m" name="school_to_m"><option value="">--</option><option value="1">01</option><option value="2">02</option><option value="3">03</option><option value="4">04</option><option value="5">05</option><option value="6">06</option><option value="7">07</option><option value="8">08</option><option value="9">09</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select></label>
+<span>月</span></span>
+<div class="fb_ownAlertStrs" role="alert"></div></div></div>
+<div class="form__item">
+<div id="item_zemi" class="form__item__title__wrap">
+<div class="form__item__title">ゼミ・研究室</div></div>
+<div class="need__item">
+<strong class="mark">必須</strong></div>
+<div class="form__item__group">
+<input type="text" name="zemi" placeholder="ゼミ・研究室">
+<div class="fb_ownAlertStrs" role="alert">
+</div></div></div></div></section>
+<section>
+<h2 class="form__title">アンケート項目</h2>
+<div class="form__wrap type__memo" role="group">
+<div class="form__item">
+<div class="form__item__title__wrap">
+<div class="form__item__title">設問 1</div></div>
+<div class="form__item__multi">
+<div class="form__item memo1_line">
+<div class="form__item__group">
+<label class="memo__wrap">
+<div id="memo_item_1" class="form__item__text">
+<strong class="need__sub">必須</strong>あなたの専攻に一番近いものを選択してください。</div>
+<span class="select_wrap">
+<select class="memo__select" name="memo1"><option value="">（選択してください）</option><option value="1">機械系</option><option value="2">材料系</option><option value="3">情報系</option><option value="4">制御系</option><option value="5">電気・電子系</option><option value="6">化学</option><option value="7">その他理系</option><option value="8">文学／外国語／教育系</option><option value="9">法／政治学系</option><option value="10">経済／商／経営学系</option><option value="11">国際／社会系</option><option value="12">その他文系</option></select></span></label>
+<div class="fb_ownAlertStrs" role="alert">
+</div></div></div></div></div>
+<div class="form__item">
+<div class="form__item__title__wrap">
+<div class="form__item__title">設問 2</div></div>
+<div class="form__item__multi">
+<div class="form__item memo5_line">
+<div class="form__item__group">
+<label class="memo__wrap">
+<div id="memo_item_5" class="form__item__text">
+<strong class="need__sub">必須</strong>所属ゼミ・研究室の担当教授名をご記入ください。
+<br>※所属していない場合は、「なし」と入力してください。</div>
+<input class="memo__text" type="text" name="memo5"></label>
+<div class="fb_ownAlertStrs" role="alert">
+</div></div></div></div></div>
+<div class="form__item">
+<div class="form__item__title__wrap">
+<div class="form__item__title">設問 5</div></div>
+<div class="form__item__multi">
+<div class="form__item memo17_line">
+<div class="form__item__group">
+<label class="memo__wrap">
+<div id="memo_item_17" class="form__item__text">
+<strong class="need__sub">必須</strong>『技術系総合職』『事務系総合職』どちらの情報提供を希望しますか？
+<br>※お選びいただいた系統により、今後提供する選考情報が異なります。
+<br>なお、登録後の修正はできかねます。</div>
+<span class="select_wrap">
+<select class="memo__select" name="memo17"><option value="">（選択してください）</option><option value="1">技術系総合職</option><option value="2">事務系総合職</option></select></span></label>
+<div class="fb_ownAlertStrs" role="alert">
+</div></div></div></div></div>
+<div class="form__item">
+<div class="form__item__title__wrap">
+<div class="form__item__title">設問 6</div></div>
+<div class="form__item__multi">
+<div class="form__item memo18_line">
+<div class="form__item__group">
+<div class="memo__wrap" role="radiogroup">
+<div id="memo_item_18" class="form__item__text">
+<strong class="need__sub">必須</strong>障がい者手帳をお持ちですか。</div>
+<div class="memo__radio__wrap">
+<label>
+<input class="memo__radio" type="radio" name="memo18">
+<span>持っている</span></label>
+<label>
+<input class="memo__radio" type="radio" name="memo18">
+<span>持っていない</span></label></div></div>
+<div class="fb_ownAlertStrs" role="alert">
+</div></div></div>
+</div></div></div></section>
+<div class="form__bottom">
+<p>内容を確認し、よろしければ次の画面に進んでください。</p>
+<button id="submit" class="btn md action next" type="submit" name="submit">次の画面に進む</button></div></form></div></main>
+<script>
+const same = document.querySelector("[name=jushosame]");
+same.addEventListener("change", () => {
+  document.querySelectorAll(".jusho_k").forEach((el) => { el.style.display = same.checked ? "none" : ""; });
+});
+</script>
+</html>

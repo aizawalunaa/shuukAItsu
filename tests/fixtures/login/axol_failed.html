@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><meta charset="utf-8"><title>ログイン</title></head>
+<body id="mypage_login">
+<nav><ul>
+  <li><a href="login">ログイン</a></li>
+  <li><a href="reminder">ID・パスワードをお忘れの方</a></li>
+  <li><a href="../entry/" target="_blank">登録はこちら</a></li>
+</ul></nav>
+<main>
+<h1>ログイン</h1>
+<p class="error">ID番号またはパスワードが正しくありません。</p>
+<p>会員規約を確認し、同意の上ログインしてください。</p>
+<div class="kiyaku" tabindex="0">【株式会社サンプル 会員規約】</div>
+<form method="post" action="login" name="form1" autocomplete="off">
+  <input name="fb_csrf" value="dummy-csrf" type="hidden">
+  <div class="login__item origin">
+    <h2>オリジナルID･パスワードでログイン</h2>
+    <div class="id-pass__wrap fb_checkpoint">
+      <label class="id"><span>ID番号</span><input type="text" name="id" value="" required></label>
+      <label class="pass"><span>パスワード</span><input type="password" name="password" value="" required></label>
+      <div class="fb_ownAlertStrs" style="display: none;" role="alert"></div>
+    </div>
+    <div class="login__button original">
+      <button class="btn md action next" name="submit" type="submit" value="規約に同意してログイン" data-test="login">規約に同意してログイン</button>
+    </div>
+  </div>
+  <div class="login__item mynavi">
+    <h2>マイナビ会員ID･パスワードでログイン</h2>
+    <div class="login__button">
+      <a href="https://job.example.jp/os_login" class="btn md base mynavi">ログイン</a>
+    </div>
+  </div>
+</form>
+</main>
+</body>
+</html>

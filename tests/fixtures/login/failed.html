@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<!-- Giả lập: đăng nhập thất bại, site trả lại form kèm thông báo lỗi. App phải đếm số lần thất bại. -->
+<html lang="ja">
+<head><meta charset="utf-8"><title>マイページ ログイン | 株式会社サンプル</title></head>
+<body>
+<p class="error" role="alert">ログインIDまたはパスワードが正しくありません。</p>
+<form action="/login" method="post">
+  <label for="f1">ログインID</label><input type="text" id="f1" name="f1">
+  <label for="f2">パスワード</label><input type="password" id="f2" name="f2">
+  <input type="submit" value="ログイン" data-test="login">
+</form>
+</body>
+</html>

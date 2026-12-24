@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="ja"><meta charset="utf-8"><title>新規登録</title>
+<!-- Dựng lại theo cấu trúc trang chọn trường, khoa của i-web (2026-12-24). Tên trường là giả. -->
+<h1>学校選択</h1><div><p>学校名 ： <span>見本大学</span></p></div>
+<p>あわせて、出身大学（出身学校）での入学年月及び卒業年月をご入力ください。</p>
+<form name="form1" method="post" action="/confirm"><input type="hidden" name="org_action"><dl>
+<dt><h3>学科を選択してください。</h3></dt>
+<dd><div><ul>
+<li><input type="radio" name="gkkcd" value="機械工学科" checked>
+<label for="radio">機械工学科</label></li>
+<li><input type="radio" name="gkkcd" value="情報工学科">
+<label for="radio">情報工学科</label></li>
+<li><input type="radio" name="gkkcd" value="その他学科">
+<label for="radio">その他学科</label></li>
+<li><input type="radio" name="gkkcd" value="見本工学科　応用化学コース">
+<label for="radio">見本工学科　応用化学コース</label></li>
+<li><input type="radio" name="gkkcd" value="見本工学科　サンプルコース">
+<label for="radio">見本工学科　サンプルコース</label></li>
+</ul></div></dd><dt><h3><span>◆</span>出身大学（出身学校）入学年月</h3></dt>
+<dd><div><select name="sgnyear"><option value="">-▼-</option><option value='2016'>2016</option><option value='2017'>2017</option><option value='2018'>2018</option><option value='2019'>2019</option><option value='2020'>2020</option><option value='2021'>2021</option><option value='2022'>2022</option><option value='2023'>2023</option><option value='2024'>2024</option><option value='2025'>2025</option><option value='2026'>2026</option></select>
+<label for="text">年</label>
+<select name="sgnmonth"><option value="">-▼-</option><option value='01'>01</option><option value='02'>02</option><option value='03'>03</option><option value='04'>04</option><option value='05'>05</option><option value='06'>06</option><option value='07'>07</option><option value='08'>08</option><option value='09'>09</option><option value='10'>10</option><option value='11'>11</option><option value='12'>12</option></select>
+<label for="text">月</label></div></dd>
+<dt><h3><span>◆</span>出身大学（出身学校）卒業年月</h3></dt>
+<dd><div><select name="sgsyear"><option value="">-▼-</option><option value='2016'>2016</option><option value='2017'>2017</option><option value='2018'>2018</option><option value='2019'>2019</option><option value='2020'>2020</option><option value='2021'>2021</option><option value='2022'>2022</option><option value='2023'>2023</option><option value='2024'>2024</option><option value='2025'>2025</option><option value='2026'>2026</option></select>
+<label for="text">年</label>
+<select name="sgsmonth"><option value="">-▼-</option><option value='01'>01</option><option value='02'>02</option><option value='03'>03</option><option value='04'>04</option><option value='05'>05</option><option value='06'>06</option><option value='07'>07</option><option value='08'>08</option><option value='09'>09</option><option value='10'>10</option><option value='11'>11</option><option value='12'>12</option></select>
+<label for="text">月</label></div></dd>
+</dl></form>
+<p>『次へ』ボタンをクリックし、学科を選択してください。</p>
+<p><a title="次へ" href="JavaScript:document.form1.submit()">次へ</a></p></html>

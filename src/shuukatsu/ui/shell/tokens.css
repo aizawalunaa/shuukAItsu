@@ -1,0 +1,118 @@
+/* Mọi màu, cỡ chữ, khoảng cách, thời gian của vỏ app nằm ở đây. */
+:root {
+  color-scheme: light;
+
+  --color-paper: oklch(97.4% 0.01 85);
+  --color-paper-2: oklch(95.3% 0.013 84);
+  --color-paper-3: oklch(92.5% 0.017 82);
+  --color-raised: oklch(98.8% 0.006 85);
+  --color-chosen: oklch(98.8% 0.006 85);
+  --color-ink: oklch(29% 0.014 60);
+  --color-ink-2: oklch(41% 0.014 62);
+  --color-muted: oklch(49.5% 0.014 65);
+  --color-rule: oklch(88.5% 0.014 80);
+  --color-edge: oklch(60% 0.016 70);
+  --color-shade: oklch(40% 0.014 60);
+  --color-accent: oklch(50% 0.115 52);
+  --color-accent-ink: oklch(98% 0.01 85);
+  --color-accent-soft: oklch(93.8% 0.032 62);
+  --color-focus: oklch(53% 0.125 52);
+  --color-error: oklch(50% 0.17 27);
+  --color-good: oklch(47% 0.075 150);
+
+  --font-display: "Constantia", "Noto Serif JP", "Yu Mincho", "Yu Gothic UI", serif;
+  --font-body: "Segoe UI Variable Text", "Segoe UI", "Noto Sans JP", "Yu Gothic UI", sans-serif;
+  --font-icon: "Segoe Fluent Icons", "Segoe MDL2 Assets";
+  --weight-body: 400;
+  --weight-strong: 600;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-md: 0.9375rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.35rem;
+  --text-2xl: 1.625rem;
+  --text-3xl: 1.95rem;
+  --leading-tight: 1.2;
+  --leading-snug: 1.4;
+  --leading-body: 1.6;
+  --measure: 65ch;
+
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+
+  --radius-s: 6px;
+  --radius-m: 10px;
+  --radius-l: 14px;
+  --radius-pill: 999px;
+  --hair: 1px;
+
+  --control: 36px;
+  --control-s: 32px;
+  --bar: 56px;
+  --side: 264px;
+  --rail: 64px;
+  --main-least: 320px;
+  --chat: 360px;
+  --sessions: 232px;
+  --content: 1120px;
+  --find: 320px;
+  --date: 56px;
+  --dot: 10px;
+  --mark: 32px;
+  --hit: 44px;
+  --lane: 26px;
+  --tile: 18px;
+  --event-row: 92px;
+  --member-row: 60px;
+  --axis: 44px;
+
+  /* Chuyển động. Vào: nhanh rồi êm. Ra: tăng tốc. */
+  --ease-enter: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --ease-exit: cubic-bezier(0.3, 0, 1, 1);
+  --ease-move: cubic-bezier(0.2, 0, 0, 1);
+  --ease-loop: cubic-bezier(0.37, 0, 0.63, 1);
+  --dur-press: 60ms;
+  --dur-hover: 80ms;
+  --dur-micro: 120ms;
+  --dur-short: 200ms;
+  --dur-view: 240ms;
+  --dur-side: 260ms;
+  --dur-leave: 90ms;
+  --dur-shimmer: 1600ms;
+  --stagger: 25ms;
+  --rise: 10px;
+
+  --z-raised: 10;
+  --z-sticky: 200;
+  --z-toast: 500;
+}
+
+[data-mode="dark"] {
+  color-scheme: dark;
+
+  --color-paper: oklch(19.5% 0.008 65);
+  --color-paper-2: oklch(22.5% 0.009 65);
+  --color-paper-3: oklch(27% 0.011 65);
+  --color-raised: oklch(24.5% 0.01 65);
+  --color-chosen: oklch(37% 0.012 68);
+  --color-ink: oklch(92% 0.012 80);
+  --color-ink-2: oklch(82% 0.013 78);
+  --color-muted: oklch(69.5% 0.014 75);
+  --color-rule: oklch(32% 0.011 68);
+  --color-edge: oklch(55% 0.014 70);
+  --color-shade: oklch(10% 0.006 65);
+  --color-accent: oklch(77% 0.105 52);
+  --color-accent-ink: oklch(20% 0.02 52);
+  --color-accent-soft: oklch(28.5% 0.034 52);
+  --color-focus: oklch(74% 0.12 52);
+  --color-error: oklch(74% 0.125 27);
+  --color-good: oklch(76% 0.075 150);
+  --weight-body: 350;
+}

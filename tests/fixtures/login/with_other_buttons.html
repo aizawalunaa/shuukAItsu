@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<!-- Giả lập: form login nằm cạnh nhiều nút khác. Phần tự động chỉ được bấm data-test="login". -->
+<html lang="ja">
+<head><meta charset="utf-8"><title>採用マイページ | サンプル工業株式会社</title></head>
+<body>
+<form action="/search" method="get">
+  <input type="text" name="q" placeholder="サイト内検索">
+  <button type="submit">検索</button>
+</form>
+<form action="/entry" method="post">
+  <p>はじめての方はこちら</p>
+  <button type="submit">新規登録</button>
+  <button type="submit" name="apply">応募する</button>
+</form>
+<form action="/auth" method="post">
+  <input type="hidden" name="csrf" value="dummy-csrf">
+  <p>ログインID</p>
+  <input type="text" name="user_code" autocomplete="username">
+  <p>パスワード</p>
+  <input type="password" name="user_pw" autocomplete="current-password">
+  <button type="button">パスワードを忘れた方</button>
+  <button type="submit" data-test="login">ログインする</button>
+</form>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><meta charset="utf-8"><title>株式会社サンプル</title></head>
+<body>
+<form method="post" action="mypage/loginCheck.aspx" name="form">
+  <h2 class="titleBar">株式会社サンプル　マイページログイン</h2>
+  <table class="loginInput">
+    <tr><th>ユーザーID</th><td><input type="text" name="id" id="id"></td></tr>
+    <tr><th>パスワード</th><td><input name="password" type="password" id="password" value=""></td></tr>
+  </table>
+  <p class="btnBox"><a href="javascript:void(0);" onclick="form.submit();" class="btn loginBtn" target="_self" data-test="login">ログイン</a></p>
+  <p><a href="reminder/id.aspx" class="bottomBtn">ユーザーIDを忘れた方</a>
+     <a href="reminder/pass.aspx" class="bottomBtn passBtn">パスワードを忘れた方</a></p>
+</form>
+</body>
+</html>
