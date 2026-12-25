@@ -83,6 +83,34 @@
   const FAKE = ".jqTransformSelectWrapper, .jqTransformRadioWrapper, .jqTransformCheckboxWrapper";
   const shownAs = (el) => (el.classList.contains("jqTransformHidden") && el.closest(FAKE)) || el;
 
+  // Trang có thể giấu ô để lấy thêm thông tin. Chỉ điền ô mà người dùng nhìn thấy được.
+  const FAR = 3000; // xa hơn mép trang chừng này thì không phải là một bước của form nhiều bước
+  const CUT = /inset\((?:[5-9]\d|100)(?:\.\d+)?%|(?:circle|ellipse)\(0|^rect\((?:0(?:px)?|1px)[, ]/;
+  function sunk(el) {
+    const style = windowOf(el).getComputedStyle(el);
+    if (Number(style.opacity) < 0.1 || /opacity\(0?(\.0\d*)?\)/.test(style.filter) || CUT.test(style.clipPath) || CUT.test(style.clip)) return true;
+    const clipped = style.overflowX !== "visible" || style.overflowY !== "visible";
+    return clipped && style.display !== "inline" && !/^(INPUT|SELECT|TEXTAREA|HTML|BODY)$/.test(el.tagName) &&
+      (el.clientWidth < 4 || el.clientHeight < 4);
+  }
+  function outside(el) {
+    const box = el.getBoundingClientRect(), view = windowOf(el), root = el.ownerDocument.documentElement;
+    const left = box.left + view.scrollX, top = box.top + view.scrollY;
+    return left + box.width <= 0 || top + box.height <= 0 || left > root.clientWidth + FAR || top > root.scrollHeight + FAR;
+  }
+  function inSight(el) {
+    // Nút tròn, ô tick, select hay được giấu đi để vẽ lại bằng CSS: khi đó xét khung chứa nó
+    const drawn = el.tagName === "SELECT" || /^(radio|checkbox)$/.test(el.type);
+    const start = drawn ? el.parentElement : el;
+    const box = start.getBoundingClientRect();
+    if (outside(start) || !drawn && (box.width < 4 || box.height < 4)) return false;
+    for (let node = start; node; node = node.parentElement || windowOf(node).frameElement) {
+      if (sunk(node)) return false;
+      if (node.tagName === "IFRAME" && outside(node)) return false;
+    }
+    return true;
+  }
+
   /** Ô giả không tự đổi theo khi ô thật được đổi bằng script. */
   function redraw(el) {
     const fake = shownAs(el);
@@ -785,7 +813,7 @@
   const fields = [], items = [], same = [], seen = new Set();
   for (const doc of documents(document)) {
     for (const el of doc.querySelectorAll(FIELD)) {
-      if (el.disabled || el.readOnly || !visible(shownAs(el))) continue;
+      if (el.disabled || el.readOnly || !visible(shownAs(el)) || !inSight(shownAs(el))) continue;
       const type = el.tagName === "INPUT" ? el.type : "";
       if (type === "radio") {
         if (seen.has(el.name)) continue;

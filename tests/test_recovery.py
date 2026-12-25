@@ -1,4 +1,4 @@
-"""App tắt đột ngột: có dấu vết trong log, lần sau hỏi mở an toàn."""
+"""App tắt đột ngột: có dấu vết, lần sau hỏi mở an toàn."""
 
 import os
 import subprocess
@@ -6,7 +6,7 @@ import sys
 
 import pytest
 
-from shuukatsu import errors, recovery
+from shuukatsu import diagnostics, recovery
 
 FAKE = """
 import os, sys
@@ -43,38 +43,31 @@ def test_asks_only_after_a_sudden_end(data):
     assert run(die=True) == ["gpu", "False"]
     assert run(answer="1") == ["hoi", "software", "True"]
     assert run() == ["gpu", "False"]  # lần rồi đóng bình thường nên không hỏi nữa
-    log = (data / "logs" / "crash.log").read_text(encoding="utf-8")
-    assert log.count("mở app") == 4
+    assert not (data / "logs").exists()  # chẩn đoán đang tắt
+
+
+def test_sudden_end_is_recorded_when_diagnostics_is_on(data):
+    diagnostics.turn(True)
+    run(die=True)
+    assert diagnostics.events() == []
+    run()
+    run()
+    assert [e.code for e in diagnostics.events()] == [diagnostics.Code.SUDDEN_END]
 
 
 def test_safe_mode_flag():
     assert run("--safe-mode") == ["software", "True"]
 
 
-def test_native_crash_is_logged_without_the_user_name(data):
-    code = "from shuukatsu import recovery; recovery.begin(); import faulthandler; {}"
-    crash = code.format("faulthandler._sigsegv()")
+def test_native_crash_leaves_only_the_marker(data):
+    """Không ghi vị trí lỗi tầng thấp: faulthandler ghi thẳng đường dẫn có tên user."""
+    crash = "from shuukatsu import recovery; recovery.begin(); import faulthandler; "
+    crash += "faulthandler._sigsegv()"
     done = subprocess.run([sys.executable, "-c", crash], capture_output=True, timeout=60)
     assert done.returncode != 0
-    log = recovery.crash_log()
-    text = log.read_text(encoding="utf-8")
-    assert "access violation" in text or "Segmentation" in text
-    home = str(errors.Path.home())
-    with log.open("a", encoding="utf-8") as file:
-        file.write(f'  File "{home}\\dummy.py", line 1\n')
+    assert [(f.name, f.stat().st_size) for f in data.iterdir()] == [("running", 0)]
     assert recovery.begin()
     recovery.end()
-    text = log.read_text(encoding="utf-8")
-    assert home not in text and '"~\\dummy.py"' in text
-
-
-def test_log_is_rotated(data, monkeypatch):
-    monkeypatch.setattr(errors, "MAX_LOG", 100)
-    path = errors.log_path()
-    for _ in range(2):
-        path.write_text("dummy" * 50, encoding="utf-8")
-        errors.rotate(path)
-    assert [p.name for p in errors.log_dir().iterdir()] == ["error-cu.log"]
 
 
 @pytest.mark.parametrize("scale", ["1", "3"])

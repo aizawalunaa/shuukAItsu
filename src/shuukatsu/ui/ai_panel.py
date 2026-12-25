@@ -45,6 +45,7 @@ def _wrapped(text: str, markdown: bool = False, name: str = "") -> QLabel:
     label = QLabel(objectName=name, wordWrap=True)
     label.setTextFormat(Qt.TextFormat.MarkdownText if markdown else Qt.TextFormat.PlainText)
     if markdown:  # tiêu đề Markdown quá to so với khung chat
+        text = text.replace("![", "! [")  # Qt tải ảnh ngay, kể cả từ máy khác trong mạng
         text = re.sub(r"^#{1,6}\s*(.+?)\s*$", r"\n**\1**\n", text, flags=re.M)
     label.setText(text)
     label.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)

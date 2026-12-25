@@ -18,6 +18,9 @@ class Adapter:
     # Đăng nhập xong mà site để ở ngoài mypage: link phải bấm để vào, và đường dẫn của mypage
     enter: str = ""
     inside: str = ""
+    # Nhiều công ty chung một host: phần đầu của đường dẫn cho biết là công ty nào
+    shared: str = ""  # regex, host dùng chung
+    folder: str = ""  # regex, khớp từ đầu path
 
     def matches(self, url: str) -> bool:
         parts = urlsplit(url)
@@ -32,6 +35,8 @@ AXOL = Adapter(
     name="axol",
     host=r"axol\.jp",
     path=r"/zw/s/[^/]+/mypage(/|$)",
+    shared=r"axol\.jp",
+    folder=r"/zw/s/[^/]+/",
     id_selector='form[name="form1"] input[name="id"]',
     password_selector='form[name="form1"] input[type="password"][name="password"]',
     # Cạnh đó có link "ログイン" của マイナビ, không được khớp nhầm
@@ -42,6 +47,8 @@ AXOL = Adapter(
 IWEB = Adapter(
     name="iweb",
     host=r"mypage\.\d+\.i-webs\.jp|[\w-]+\.i-web\.jpn\.com",
+    shared=r"mypage\.\d+\.i-webs\.jp",
+    folder=r"/[^/]+/",
     id_selector='form#formLogin input[name="gksid"]',
     password_selector='form#formLogin input[type="password"][name="gkspw"]',
     # Nút 新規登録 cũng có name="login", nên phải theo id
@@ -69,3 +76,17 @@ def known_host(url: str) -> bool:
 
 def find_adapter(url: str) -> Adapter:
     return next((a for a in ADAPTERS if a.matches(url)), GENERIC)
+
+
+def company_folder(url: str) -> str:
+    """/zw/s/sample_28/ với AXOL. Trống nếu host chỉ của một công ty, hoặc URL không nói rõ."""
+    parts = urlsplit(url)
+    for adapter in ADAPTERS:
+        if adapter.shared and re.fullmatch(adapter.shared, parts.hostname or ""):
+            found = re.match(adapter.folder, parts.path)
+            return found[0] if found else ""
+    return ""
+
+
+def in_folder(url: str, folder: str) -> bool:
+    return urlsplit(url).path.startswith(folder)

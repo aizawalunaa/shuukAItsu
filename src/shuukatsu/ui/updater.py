@@ -11,10 +11,11 @@ from urllib.parse import urlsplit
 
 from PySide6.QtCore import QObject, QThreadPool, QTimer, Signal
 
-from .. import scan
+from .. import diagnostics, scan
 from ..adapters import GENERIC, find_adapter
 from ..ai import Page
 from ..autologin import LOGGING_IN, MAX_FAILS
+from ..diagnostics import Code, Step
 from ..digest import read_summary
 from ..mailbox import Reading
 from ..prompt import Prompt, build_summary
@@ -238,6 +239,8 @@ class Updater(QObject):
         if waiting_user and moment - lane.message_since >= STUCK_AFTER:
             return message
         if moment - lane.started >= COMPANY_TIMEOUT:
+            code, seconds = Code.MYPAGE_NOT_REACHED, moment - lane.started
+            diagnostics.failed(lane.session.system, Step.OPEN_PAGE, code, seconds=seconds)
             return f"Chưa vào được mypage sau {COMPANY_TIMEOUT} giây."
         return ""
 
@@ -275,7 +278,8 @@ class Updater(QObject):
         pages = [replace(page, kind="trang_dau"), *reading.pages]
         known = already_told(self._store, account.id)
         prompt = build_summary(account.name, pages, secrets, known)
-        job = Job(account.id, provider, prompt, make_runner(self._store), read_summary)
+        runner, system = make_runner(self._store), diagnostics.System.of(account.url)
+        job = Job(account.id, provider, prompt, runner, read_summary, system)
         job.signals.done.connect(self._on_done)
         job.signals.failed.connect(self._on_failed)
         title = page.title or "(không tên)"

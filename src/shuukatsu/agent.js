@@ -6,10 +6,16 @@
 (function (request) {
   const ACTION = new RegExp(
     "提出|送信|予約|応募|エントリー|申込|申し込|申請|確定|確認しま|確認済|決定|完了|実行|キャンセル|取消|取り消|辞退|退会|削除|返信|変更|更新|登録|保存|" +
-    "参加|受諾|承諾|承認|同意|ログアウト|はい|" +
+    "参加|受諾|承諾|承認|同意|ログアウト|はい|取りやめ|取り?止め|取り?下げ|申しこ|もうしこ|受ける|受けない|欠席|出席|お?断り|断る|" +
+    "見送る|解除|破棄|希望する|希望しない|" +
     "\\b(ok|yes|submit|send|apply|entry|reserve|book|cancel|delete|remove|save|confirm|agree|accept|decline|withdraw|log\\s*-?out|sign\\s*-?out)\\b", "i");
   const BAD_TARGET =
     /log-?out|sign-?out|delete|remove|cancel|withdraw|unsubscribe|decline|accept|submit|confirm|commit|execute|reserv|apply|entry|regist|update|send/i;
+  // Đường dẫn hay viết hành động bằng romaji, hoặc bằng chữ Nhật mã hóa %
+  const ROMAJI = /jitai|yoyaku|mou?s(h)?ikomi|taikai|dattai|oubo|kakutei|sakujo|tori?kes(h)?i|torisage|sous(h)?in|tei(sh|sy)uts?u|hens(h)?in|kesseki|(sh|sy)usseki|(sh|sy)oudaku|s(h)?insei|touroku|henkou|sanka|doui|kaijo/i;
+  const JAPANESE = /辞退|予約|応募|エントリー|申し?込|提出|送信|退会|削除|取り?消|キャンセル|確定|承諾|受諾|欠席|出席/;
+  // Link chỉ ghi "こちら": phải xem câu quanh nó mới biết là việc gì
+  const HERE = /^(お?返事|回答)?は?(こちら|ここ|here|clickhere)(から|へ|をクリック)?$/i;
   // Link chạy bằng JavaScript, nút không gửi form: chỉ tự bấm khi cả tên là một việc xem
   const READ =
     /^(お知らせ|メッセージ|新着|説明会|セミナー|イベント|選考)?(詳細|詳しく|一覧|もっと|続き)?(を|に|へ)?(見る|読む|表示|開く|閉じる|戻る|詳細|一覧|検索)(する)?$|^(お知らせ|メッセージ|トップ|ホーム|メニュー|マイページ|ヘルプ|よくある質問|詳しくはこちら|menu|home|top)$/i;
@@ -20,7 +26,7 @@
   const MAX_ITEMS = 400;
 
   // « » dành riêng cho số của app, để chữ trên trang không giả làm một nút
-  const clean = (text) => (text || "").normalize("NFKC").replace(/[«»]/g, " ").replace(/\s+/g, " ").trim();
+  const clean = (text) => (text || "").normalize("NFKC").replace(/[\u00ad\u200b-\u200f\u2060\ufeff]/g, "").replace(/[«»]/g, " ").replace(/\s+/g, " ").trim();
   const short = (text, most = 80) => (text.length > most ? `${text.slice(0, most)}…` : text);
   const styleOf = (el) => el.ownerDocument.defaultView.getComputedStyle(el);
   const seen = (el) => el.getClientRects().length > 0 && styleOf(el).visibility !== "hidden";
@@ -66,24 +72,33 @@
     return short(clean(value) || clean(el.innerText) || spoken || clean(images) || clean(el.title) || "?");
   }
 
+  // Site hay chèn dấu cách cho cân chữ: "辞　退". Phải so cả dạng đã bỏ dấu cách, dấu chấm giữa
+  const tight = (text) => text.replace(/[^\p{L}\p{N}]+/gu, "");
+  const isAction = (text) => ACTION.test(text) || ACTION.test(tight(text));
+  const isBadTarget = (text) => {
+    const plain = text.normalize("NFKC");
+    return BAD_TARGET.test(plain) || ROMAJI.test(plain) || JAPANESE.test(tight(plain));
+  };
+
   // Vì sao phải hỏi người dùng trước khi bấm. Trống là được tự bấm
   function risk(el, kind, label) {
-    if (ACTION.test(label) || label === "?") return "action";
+    if (isAction(label) || label === "?") return "action";
+    if (HERE.test(tight(label)) && isAction(short(clean(el.parentElement?.innerText), 200))) return "action";
     if (kind === "link") {
       const href = el.getAttribute("href") || "";
       const code = `${href} ${el.getAttribute("onclick") || ""}`;
       if (!/^\s*(javascript:|#|$)/i.test(href)) {
         const url = new URL(el.href);
         if (!/^https?:$/.test(url.protocol)) return "unsure";
-        if (BAD_TARGET.test(decodeURIComponent(url.pathname + url.search).replace(/%/g, " ")) || BAD_TARGET.test(el.getAttribute("onclick") || "")) return "action";
+        if (isBadTarget(decodeURIComponent(url.pathname + url.search).replace(/%/g, " ")) || isBadTarget(el.getAttribute("onclick") || "")) return "action";
         return url.host === el.ownerDocument.location.host ? "" : "outside";
       }
-      if (BAD_TARGET.test(code)) return "action";
+      if (isBadTarget(code)) return "action";
       if (/^\s*#./.test(href) && !el.hasAttribute("onclick")) return ""; // tới chỗ khác trong trang
     } else {
       if (el.tagName === "SUMMARY" || el.getAttribute("role") === "tab") return "";
       if (el.form && /^(submit|image|reset)$/.test(el.type)) return "action";
-      if (BAD_TARGET.test(el.getAttribute("onclick") || "")) return "action";
+      if (isBadTarget(el.getAttribute("onclick") || "")) return "action";
     }
     return READ.test(label.replace(/[\s>＞»→]+/g, "")) ? "" : "unsure";
   }

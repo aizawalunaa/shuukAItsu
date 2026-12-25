@@ -82,7 +82,7 @@ class Evidence:
         text = _flat(quote)
         month, number = rf"0?{day.month}", rf"0?{day.day}(?!\d)"
         exact = rf"(?<!\d){month}[月/.\-]{number}"
-        in_range = rf"(?<!\d){month}月\d+日[^月]*?(?<!\d){number}日"  # 2月15日(月)~19日(金)
+        in_range = rf"(?<!\d){month}月\d+日[^月]*?(?<!\d){number}日"  # 2月22日(月)~26日(金)
         bare = re.sub(rf"\([{WEEKDAYS}・祝]+\)", "", text)
         if not re.search(exact, text) and not re.search(in_range, bare):
             return "day"

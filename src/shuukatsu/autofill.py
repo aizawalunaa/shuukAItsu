@@ -12,6 +12,7 @@ from urllib.parse import urlsplit
 from . import person
 from .adapters import known_host
 from .autologin import origin_of
+from .diagnostics import Code
 
 LEAST = 3  # form đăng ký hỏi ít nhất chừng này loại thông tin. Ít hơn thì có thể là ô tìm kiếm
 AGAIN_SECONDS = 30
@@ -129,6 +130,15 @@ def trusted(url: str, home_url: str) -> bool:
     if urlsplit(url).scheme != "https":
         return False
     return origin_of(url) == origin_of(home_url) or known_host(url)
+
+
+def problem(result: dict) -> Code | None:
+    """Điền hỏng thế nào, cho phần chẩn đoán. Không lấy lời báo lỗi: có thể kèm chữ của trang."""
+    if "error" in result:
+        return Code.AUTOFILL_FAILED
+    if result["form"] and not result["filled"] and result["empty"] and not result.get("secret"):
+        return Code.NOTHING_FILLED
+    return None
 
 
 def report(result: dict) -> str:

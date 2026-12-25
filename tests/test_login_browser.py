@@ -336,7 +336,7 @@ def test_edit_and_delete_account(window, open_site, store, wait, data):
 
 def test_search_and_company_without_url(window, store):
     store.add("見本サンプル", note="ES 1月")
-    second = store.add("dummy sample")
+    second = store.add("dummy điện tử")
     window.reload_list()
     window.sidebar.search.setText("1月")
     assert [window.sidebar.list.item(i).isHidden() for i in range(2)] == [False, True]

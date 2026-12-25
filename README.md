@@ -1,110 +1,140 @@
-# shuukatsu
+English · [日本語](README.ja.md) · [Tiếng Việt](README.vi.md)
 
-App desktop trên Windows cho người đang tìm việc ở Nhật (就活). App gom mypage tuyển dụng (新卒採用マイページ) của nhiều công ty vào một chỗ, tự đăng nhập, nhắc hạn chót và nhờ AI tóm tắt thư mới. Giao diện có tiếng Việt, Anh, Nhật.
+# shuukAItsu
 
-*A Windows desktop app that gathers the recruiting "mypage" sites of many Japanese companies in one place: it signs in for you, tracks deadlines and lets an AI of your choice summarise new messages. The interface is available in Vietnamese, English and Japanese (Settings).*
+**Every 就活 mypage in one window. Every deadline on one page.**
 
-> **Đây là project cá nhân**, không có bảo hành hay hỗ trợ, và không liên quan tới công ty hay hệ thống mypage nào. App tự điền mật khẩu và đăng nhập vào tài khoản của bạn, nên hãy đọc điều khoản của từng site trước khi dùng. Hạn chót do AI đọc có thể sai: luôn kiểm tra lại trên mypage.
+[Download](https://github.com/aizawalunaa/shuukAItsu/releases/latest) · [Features](#features) · [Install](#install) · [Report a bug](https://github.com/aizawalunaa/shuukAItsu/issues/new/choose)
 
-## Cài đặt
+![shuukAItsu: a list of companies on the left, a six-week timeline of deadlines and interviews on the right](docs/assets/banner.png)
 
-Cần Windows 10 (1809 trở lên) hoặc Windows 11, bản 64-bit.
+Job hunting in Japan means one mypage per company: another ID, another password, another inbox where a deadline can hide. shuukAItsu is a Windows app that keeps them all side by side, signs you in, and has an AI read the Japanese, so you know what is due and when.
 
-### Cách 1: file zip, không cần cài gì
+It speaks English, Japanese and Vietnamese. It does the reading. You do the applying.
 
-Nếu trang **Releases** của repo có file `shuukatsu-…-win64.zip`: tải về, giải nén **cả thư mục**, bấm đúp `shuukatsu.exe`. App chưa có chữ ký số nên Windows có thể cảnh báo, khi đó bấm **Thông tin thêm > Vẫn chạy**.
+> A personal project with no warranty, not affiliated with any company or mypage provider. The app signs in to your accounts for you, so read each site's terms first. Dates read by an AI can be wrong: check the mypage before you rely on one.
 
-### Cách 2: chạy từ code
+## Features
 
-1. Cài [uv](https://docs.astral.sh/uv/) một lần. Mở PowerShell và chạy:
+- **One click, signed in.** Pick a company and its real mypage opens inside the app, with your ID and password filled in and the login button pressed. Every company keeps its own cookies, so sessions never mix.
+- **Update all.** One button visits your companies, reads the top page and up to 10 new messages each, and asks the AI for a summary only where something changed.
+- **Dates that get checked.** Every date the AI finds is compared with the original Japanese sentence. If they don't match, the app says "Unsure" instead of pretending.
+- **A dashboard for the season.** Six weeks on one timeline, filtered by 文系 or 理系, internship, 選考 or 説明会. Send an event to Google Calendar, or export them all as `.ics`.
+- **Ask the page.** "What should I do first?" works on the open mypage, on one company, or on all of them. In Act mode the AI can open links and fill in fields for you.
+- **ES library.** Keep your 志望動機 and ガクチカ in one place with a character counter. The AI can suggest edits, shorten to fit or write a first draft.
+- **Registration without the retyping.** Paste a pre-entry link and the app fills the form from your Profile. Green outline: done. Orange outline: yours.
+- **Hands off the big buttons.** 提出, 予約 and 辞退 are never pressed behind your back. In Act mode the app stops and waits until you press Allow.
 
-   ```powershell
-   winget install --id=astral-sh.uv -e
-   ```
+## Screenshots
 
-2. Tải code: bấm **Code > Download ZIP** rồi giải nén, hoặc dùng `git clone`.
-3. Bấm đúp `shuukatsu.bat`. Lần đầu uv tự tải Python và thư viện (vài trăm MB) nên mất vài phút, các lần sau mở ngay.
+Every company, message and person below is made up.
 
-## Dùng lần đầu
+| ![Upcoming events](docs/assets/screenshots/en/events.png) | ![Dashboard](docs/assets/screenshots/en/dashboard.png) | ![Company](docs/assets/screenshots/en/company.png) |
+|---|---|---|
+| **Upcoming events**<br>What needs you now, on top. | **Dashboard**<br>Six weeks at a glance. | **Company**<br>Stage, dates, AI summary. |
+| ![Mypage and AI](docs/assets/screenshots/en/mypage.png) | ![Inbox](docs/assets/screenshots/en/mail.png) | ![New registration](docs/assets/screenshots/en/register.png) |
+| **Mypage and AI**<br>The real page, plus answers. | **Inbox**<br>Company mail, already signed in. | **New registration**<br>The form, already filled in. |
+| ![ES library](docs/assets/screenshots/en/es.png) | ![Settings](docs/assets/screenshots/en/settings.png) | ![Dark mode](docs/assets/screenshots/en/dark.png) |
+| **ES library**<br>Write once, reuse often. | **Settings**<br>Your language, your AI. | **Dark mode**<br>For deadlines at 23:59. |
 
-Trang đầu có ba bước:
+## How it works
 
-1. **Danh sách công ty.** Bấm **Thêm công ty** để nhập tay, hoặc **Import từ Excel** ([cách làm file](#file-excel-đầu-vào)).
-2. **Mật khẩu.** Nhập cho công ty nào còn thiếu.
-3. **AI (không bắt buộc).** Vào **Cài đặt** chọn một trong các cách dưới đây, rồi bấm **Thử AI**. Không có AI thì phần còn lại của app vẫn chạy.
+1. **Add your companies.** Type them in, import an Excel list, or paste a link under New registration.
+2. **Click a company.** The app fills in the login form and signs you in. At a CAPTCHA, a one-time code or a failed login it stops and hands over to you. After two failures it stops trying.
+3. **Press Update all.** It opens at most two companies at a time, and clicks only the login button, the inbox link and message titles. Messages it opens become read on the mypage.
+4. **Read the summary.** News, deadlines and to-dos in your language, with the original Japanese next to each date.
+5. **Apply.** That part is still you.
 
-| AI | Cần có |
-|---|---|
-| Gemini | lệnh `agy` (Antigravity) đã cài và đăng nhập |
-| Claude | lệnh `claude` (Claude Code) đã cài và đăng nhập |
-| ChatGPT | lệnh `codex` đã cài và đăng nhập |
-| API key | key của OpenAI, Gemini, DeepSeek, OpenRouter, hoặc một địa chỉ tương thích OpenAI |
+Nothing runs in the background or on a schedule. Close the window and it is closed. Every button and shortcut is described in [the guide](docs/guide.vi.md) (in Vietnamese).
 
-## File Excel đầu vào
+## Supported mypages
 
-Không bắt buộc, chỉ để nhập nhiều công ty một lần. Tạo file `.xlsx` (hoặc `.xlsm`), dòng 1 của **sheet đầu tiên** là tiêu đề, mỗi dòng sau là một công ty:
+| System | Address looks like | What you get |
+|---|---|---|
+| AXOL | `axol.jp` | Automatic login. The first time you press 規約に同意してログイン yourself, after that the app does it. |
+| i-web | `mypage.*.i-webs.jp`, `*.i-web.jpn.com` | Automatic login |
+| SNAR (sonar) | `*.snar.jp` | Automatic login, then straight on to マイページ |
+| Everything else | any `https://` site | A general adapter looks for the ID and password fields. If it can't find them, you sign in by hand and the rest still works. |
 
-| Tên công ty | URL mypage | Login ID | Mật khẩu |
+Adapters of their own for MIWS, e2r and the マイナビ and リクナビ systems: coming soon, once someone can share a login page address. The list lives in [docs/ADAPTERS.md](docs/ADAPTERS.md).
+
+## Install
+
+You need Windows 11, or Windows 10 version 1809 or later (64-bit, x64).
+
+| | Download | From source |
+|---|---|---|
+| For | Using it | Changing it |
+| Needs | Nothing else | [uv](https://docs.astral.sh/uv/) |
+| Start with | `shuukatsu.exe` | `shuukatsu.bat` |
+
+### Download
+
+1. Get the `win64.zip` file from the [latest release](https://github.com/aizawalunaa/shuukAItsu/releases/latest).
+2. Unzip the whole folder. `shuukatsu.exe` needs the `_internal` folder next to it.
+3. Run `shuukatsu.exe`.
+
+The app is not code-signed, so Windows SmartScreen may warn you. If the file came from the release page above, choose **More info**, then **Run anyway**.
+
+### From source
+
+1. Install uv once: `winget install --id=astral-sh.uv -e`
+2. Press **Code > Download ZIP** at the top of this page and unzip it, or use `git clone`.
+3. Double-click `shuukatsu.bat`. The first start downloads Python 3.13 and the libraries, so it takes a few minutes.
+
+Prefer the command line?
+
+```powershell
+git clone https://github.com/aizawalunaa/shuukAItsu.git
+cd shuukAItsu
+uv sync
+uv run shuukatsu
+```
+
+### Import from Excel (optional)
+
+Handy when you already keep a list. Make an `.xlsx` or `.xlsm` file: the first row of the **first sheet** holds the column titles, every row after it is one company.
+
+| Company | URL | Login ID | Password |
 |---|---|---|---|
 | 株式会社サンプル | https://mypage.example.jp/login | dummy-id-01 | dummy-pass-01 |
 | サンプル商事 | https://recruit.example.co.jp/ | dummy-id-02 | dummy-pass-02 |
 
-| Cột | Bắt buộc | Tiêu đề app tự nhận ra |
-|---|---|---|
-| Tên công ty | có | `Tên công ty`, `Company`, `会社名`, `企業名` |
-| URL mypage | nên có | `URL mypage`, `URL`, `Link`, `マイページ` |
-| Login ID | nên có | `Login ID`, `ID`, `Account`, `User`, `Tài khoản` |
-| Mật khẩu | không | `Mật khẩu`, `Password`, `パスワード` |
+- **Columns:** any order, extra ones are fine. Only the company name is required. Titles in English, Japanese or Vietnamese are recognised (`会社名`, `マイページURL`, `ログインID`, `パスワード`), and you confirm the columns before anything is imported.
+- **IDs and passwords that start with 0:** format the column as **Text** before typing, or Excel drops the zero.
+- **No formulas:** the app reads the formula, not its result.
+- **One name per company:** a name the app already knows is updated, and empty cells keep the old value.
 
-Thứ tự cột tùy ý, có thêm cột khác cũng được. Tiêu đề khác, ví dụ `ログインID`, thì bạn tự chọn cột trong hộp thoại hiện ra trước khi nhập.
+A password in a spreadsheet can be read by anyone who opens the file. The app copies it to Windows Credential Manager and leaves the file alone, so **delete that column, or the whole file, once the import is done**. You can also leave the column out and type passwords in the app.
 
-**Lưu ý khi điền**
+### Pick an AI (optional)
 
-- **ID, mật khẩu có số 0 ở đầu:** định dạng cột là **Text** trước khi gõ, nếu không Excel tự bỏ số 0.
-- **URL:** dán đủ cả `https://`. Ô có gắn link cũng được.
-- **Không dùng công thức:** app đọc chính công thức, không đọc kết quả.
-- **Mỗi công ty một tên riêng.** Tên đã có trong app thì app cập nhật công ty đó, ô để trống giữ nguyên dữ liệu cũ. Dòng thiếu tên công ty bị bỏ qua, app báo số dòng.
+Without one, login, the calendar and the ES library still work. You only miss the summaries, the chat and the writing help. Choose in Settings:
 
-**Giữ file an toàn:** mật khẩu trong file Excel là chữ thường, ai mở file cũng đọc được. Khi nhập, app cất mật khẩu vào Windows Credential Manager và không sửa file Excel, nên nhập xong hãy **tự xóa cột mật khẩu hoặc xóa cả file**. Đừng đưa file này lên GitHub hay gửi cho ai. Không muốn ghi mật khẩu ra file thì bỏ cột đó, rồi nhập từng công ty trong app.
-
-## App làm được gì
-
-- **Tự đăng nhập** ở AXOL, i-web, SNAR và phần lớn site có form đăng nhập thường. Gặp CAPTCHA, mã xác minh hoặc đăng nhập thất bại thì app dừng để bạn tự làm. Thất bại 2 lần thì app không tự thử nữa.
-- **Cập nhật tất cả:** mở mypage của từng công ty, đọc trang đầu và thư chưa đọc, rồi nhờ AI tóm tắt. Thư app mở sẽ thành đã đọc trên mypage.
-- **Sự kiện sắp tới, Dashboard:** hạn chót và sự kiện của mọi công ty, lọc theo khối (文系, 理系), nhóm, công ty. Xuất được ra file lịch `.ics` hoặc đưa vào Google Calendar.
-- **Kho ES:** lưu 志望動機, ガクチカ theo công ty, có đếm chữ. AI góp ý, rút cho vừa số chữ hoặc soạn nháp.
-- **Hồ sơ, Đăng ký mới:** nhập thông tin một lần, app điền giúp form đăng ký mypage. Bạn tự kiểm tra và tự bấm gửi.
-- **Hỏi AI, Thao tác:** hỏi về trang đang mở, hoặc bảo AI bấm và điền giúp. Nút gửi, đặt lịch, hủy... chỉ được bấm sau khi bạn bấm **Cho làm**.
-
-| Phím | Việc |
+| AI | What it needs |
 |---|---|
-| Ctrl+K | Tìm công ty |
-| Ctrl+J | Ẩn hoặc hiện ngăn AI |
-| Ctrl+F | Tìm chữ trong trang web đang mở |
-| F5 | Tải lại trang web |
+| Gemini (default) | The `agy` command, signed in |
+| Claude | The `claude` command, signed in |
+| ChatGPT | The `codex` command, signed in |
+| API key | A key from OpenAI, Gemini, DeepSeek or OpenRouter, or any OpenAI-compatible address, including Ollama and LM Studio on your own PC |
 
-App tắt đột ngột hoặc màn hình trắng thì mở ở chế độ an toàn: `.\shuukatsu.bat --safe-mode` (hoặc `.\shuukatsu.exe --safe-mode`).
+## Privacy & security
 
-## Dữ liệu của bạn nằm ở đâu
+- **Passwords** and API keys live in Windows Credential Manager and nowhere else. Not in the database, not in a log, not in a backup.
+- **Your data** stays in the `.shuukatsu` folder of your Windows account. There is no server and no shuukAItsu account.
+- **What the AI gets** is the text you ask about: pages, messages, your ES answers. Login IDs, passwords, codes in links and Profile details such as name, email, phone and address are masked first. Company names and the rest of the text are sent, and no filter is perfect.
+- **Diagnostics** are off by default. Turned on, they stay on your computer. A bug report is posted only when you submit it.
 
-- **Mật khẩu và API key:** chỉ trong Windows Credential Manager.
-- **Danh sách công ty, sự kiện, Kho ES, Hồ sơ, cookie:** trong `C:\Users\<tên>\.shuukatsu` trên máy bạn, không mã hóa. App không có máy chủ riêng.
-- **Gửi cho AI bạn đã chọn:** chữ trên trang mypage và câu hỏi của bạn, và bài ES khi bạn nhờ AI ở Kho ES. App che mật khẩu, login ID, họ tên, ngày sinh, email, điện thoại, địa chỉ chi tiết có trong Hồ sơ trước khi gửi. Nội dung khác trên trang vẫn được gửi, và tên quá ngắn có thể không được che hết.
-- **File Excel tài khoản:** nhập xong thì nên xóa cột mật khẩu.
+What is and isn't recorded, line by line: [docs/PRIVACY.md](docs/PRIVACY.md#english). Found a hole? [SECURITY.md](SECURITY.md) says how to tell us quietly.
 
-Chuyển sang máy khác: xem [docs/portable.md](docs/portable.md).
+## Contributing
 
-## Cho người muốn sửa code
+A new mypage system, a clearer translation, a bug with steps to reproduce: all welcome. Never paste real IDs, mail or company data into an issue. Setup and house rules are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
-```powershell
-uv sync
-git config core.hooksPath .githooks
-uv run pytest -n 8
-uv run ruff check
-```
+## Built with
 
-Hook pre-commit chặn commit nếu có file Excel, cơ sở dữ liệu, log hoặc chuỗi giống mật khẩu, token. Giá trị giả trong test phải chứa chữ `dummy`. Đặt biến `SHUUKATSU_DATA` sang một thư mục khác để chạy thử mà không đụng dữ liệu thật. Cách đóng gói ở [docs/portable.md](docs/portable.md#đóng-gói).
+[Python](https://www.python.org/) · [PySide6 and Qt WebEngine](https://doc.qt.io/qtforpython-6/) · [keyring](https://github.com/jaraco/keyring) · [openpyxl](https://openpyxl.readthedocs.io/) · [SQLite](https://www.sqlite.org/) · [uv](https://docs.astral.sh/uv/) · [PyInstaller](https://pyinstaller.org/)
 
-## Giấy phép
+## License
 
-[MIT](LICENSE). Bản đóng gói có kèm Qt và PySide6 (LGPL-3.0) cùng các thư viện khác theo giấy phép riêng của chúng.
+[MIT](LICENSE). The packaged download also contains Qt and PySide6 (LGPL-3.0) and other libraries under their own licenses.

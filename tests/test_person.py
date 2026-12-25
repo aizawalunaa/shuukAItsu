@@ -59,7 +59,7 @@ def test_phone_and_kana():
     assert person.phone_parts("09000001111") == ["090", "0000", "1111"]
     assert person.phone_parts("03-0000-1111") == ["03", "0000", "1111"]
     assert person.phone_parts("0300001111") == []  # không biết tách ở đâu
-    assert person.katakana("ぐえん ﾊﾞﾝ") == "グエン バン"
+    assert person.katakana("みほん ﾀﾞﾐｰ") == "ミホン ダミー"
 
 
 def test_problems_are_not_sent_to_the_page():

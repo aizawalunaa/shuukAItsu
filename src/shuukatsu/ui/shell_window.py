@@ -7,11 +7,11 @@ nút bấm trong vỏ với các việc đó, và gửi dữ liệu mới cho v�
 from datetime import datetime
 from pathlib import Path
 
-from PySide6.QtCore import QByteArray, QPoint, QRect, QTimer, QUrl
+from PySide6.QtCore import QByteArray, QPoint, QRect, QTimer
 from PySide6.QtGui import QDesktopServices, QGuiApplication, QKeySequence, QShortcut
 from PySide6.QtWidgets import QApplication, QMenu, QMessageBox, QVBoxLayout, QWidget
 
-from .. import errors, i18n
+from .. import diagnostics, i18n, report
 from ..autologin import LOGGING_IN
 from ..i18n import moment, t, translate
 from ..labels import TOPICS, TRACKS
@@ -23,7 +23,7 @@ from .bridge import Bridge
 from .browser import CompanySession
 from .chat_sessions import ChatSessions
 from .drafts import AnswerDraft, PersonDraft
-from .export import export_answers, export_calendar, open_google_calendar
+from .export import export_answers, export_calendar, open_google_calendar, open_issue
 from .motion import Glide
 from .preferences import Preferences
 from .session_host import SessionHost
@@ -412,7 +412,11 @@ class ShellWindow(SessionHost):
             "setupApi": self.prefs.ask_api,
             "openData": self.prefs.open_folder,
             "clearCache": self.prefs.clear_cache,
-            "openLogs": self.prefs.open_logs,
+            "diagnostics": self._set_diagnostics,
+            "viewLog": self._view_log,
+            "clearLog": self._clear_log,
+            "reportBug": self._report_bug,
+            "sendReport": self._send_report,
             "setupDone": self._end_setup,
             "saveCopy": self.prefs.ask_copy,
             "restoreCopy": self.prefs.ask_restore,
@@ -434,6 +438,9 @@ class ShellWindow(SessionHost):
         side = self._store.get_setting("shell_side", "1") == "1"
         self.bridge.push("side", side)
         self.bridge.repeat()
+        if question := diagnostics.take_question():
+            form = {"consent": "consentForm", "crash": "crashForm"}[question]
+            self._open_form(form, {"days": diagnostics.KEEP_DAYS})
 
     # --- các màn hình ---
     def _leave_web(self) -> None:
@@ -507,6 +514,7 @@ class ShellWindow(SessionHost):
         try:
             session = self._find_or_open(account_id)
         except Exception as error:  # lỗi ở một site không được làm hỏng app
+            self._note_not_opened(account_id, error)
             self.show_company(account_id)
             what = type(error).__name__
             self.say(t("Không mở được {name}: {error}", name=account.name, error=what))
@@ -1086,17 +1094,45 @@ class ShellWindow(SessionHost):
             QShortcut(QKeySequence(keys), self).activated.connect(slot)
 
     def _show_crash(self, what: str) -> None:
-        def open_log() -> None:
-            QDesktopServices.openUrl(QUrl.fromLocalFile(str(errors.log_path())))
-
-        self._undo = open_log
+        can_report = diagnostics.is_on()
+        self._undo = self._report_bug if can_report else None
         text = t(
             "Có lỗi trong app ({error}). App vẫn chạy tiếp, nhưng việc vừa làm có thể chưa xong.",
             error=translate(what),
         )
         self.bridge.send(
-            "toast", {"text": text, "undo": True, "label": t("Mở file lỗi"), "stay": True}
+            "toast", {"text": text, "undo": can_report, "label": t("Báo lỗi"), "stay": True}
         )
+
+    # --- chẩn đoán ---
+    def _set_diagnostics(self, on: bool) -> None:
+        diagnostics.turn(on)
+        self._refresh()
+
+    def _view_log(self) -> None:
+        self._open_form("logForm", {"text": diagnostics.raw_text()})
+
+    def _clear_log(self) -> None:
+        diagnostics.clear()
+        self.say(t("Đã xóa log."))
+
+    def _report_bug(self) -> None:
+        title, body = report.build()
+        self._open_form("reportForm", {"title": title, "body": body, "most": report.MAX_TITLE})
+
+    def _send_report(self, title: str, body: str) -> None:
+        """Người dùng vừa duyệt bản xem trước. App chỉ mở trình duyệt, việc gửi là của họ."""
+        url, cut = report.issue_url(title, body)
+        opened = open_issue(url)
+        if opened and not cut:
+            return
+        QGuiApplication.clipboard().setText(body)
+        text = (
+            t("Bản báo lỗi quá dài nên app đã bớt. Bản đầy đủ nằm trong clipboard, có thể dán vào.")
+            if opened
+            else t("Không mở được trình duyệt. Bản báo lỗi đã chép vào clipboard.")
+        )
+        self.bridge.send("toast", {"text": text, "undo": False, "stay": True})
 
     def closeEvent(self, event) -> None:
         if self._closed:

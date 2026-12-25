@@ -1,19 +1,19 @@
 "use strict";
-// Khung nổi trên màn hình đang mở: thư mục, thêm sự kiện. Chỉ gửi lại khi người dùng bấm lưu.
+// Khung nổi trên màn hình đang mở: thư mục, thêm sự kiện, chẩn đoán. Chỉ gửi lại khi người dùng bấm lưu.
 
 const formBox = document.getElementById("form-box");
 
-// save trả về false là còn thiếu, khung vẫn mở
-function openForm({ title, submit, save, focus, wide }, ...body) {
+// save trả về false là còn thiếu, khung vẫn mở. Không có focus thì đứng ở nút không làm gì
+function openForm({ title, submit, save, focus, wide, cancel }, ...body) {
   formBox.setAttribute("aria-label", title);
   formBox.toggleAttribute("data-wide", Boolean(wide));
   formBox.replaceChildren(h("form", { class: "form", novalidate: true, onsubmit: (e) => { e.preventDefault(); if (save() !== false) formBox.close(); } },
     h("h2", {}, title), body,
     h("div", { class: "acts modal-foot" },
-      button(t("Hủy"), () => formBox.close(), { key: "form-cancel" }),
-      h("button", { type: "submit", class: "btn btn-main", "data-key": "form-save" }, submit))));
+      button(cancel || t("Hủy"), () => formBox.close(), { key: "form-cancel" }),
+      submit && h("button", { type: "submit", class: "btn btn-main", "data-key": "form-save" }, submit))));
   if (!formBox.open) formBox.showModal();
-  focus.focus();
+  (focus || formBox.querySelector('[data-key="form-cancel"]')).focus();
 }
 
 // Ô nhập có chỗ báo thiếu ngay bên dưới, gõ lại thì lời báo mất
@@ -160,4 +160,62 @@ function eventForm({ account, kinds, topics, tracks }) {
     h("div", { class: "form" },
       h("div", { class: "labelled" }, h("span", { class: "pick-head", "aria-hidden": "true" }, t("Ngày")), month),
       labelled(t("Giờ, để trống nếu không có"), time, noTime))));
+}
+
+/* --- chẩn đoán --- */
+const paragraph = (...content) => h("p", { class: "text" }, content);
+
+function points(title, items) {
+  return h("div", { class: "points" }, h("h3", {}, title), h("ul", {}, items.map((text) => h("li", {}, text))));
+}
+
+// Hỏi đúng một lần. Đóng khung mà không chọn thì vẫn là tắt
+function consentForm({ days }) {
+  openForm({
+    title: t("Bật ghi log chẩn đoán?"), submit: t("Bật ghi log"), cancel: t("Không bật"),
+    save: () => call("diagnostics", true),
+  },
+  paragraph(t("Log giúp sửa lỗi khi app hỏng. Log chỉ nằm trên máy này và tự xóa sau {n} ngày. App không tự gửi gì, chỉ khi bạn tự báo lỗi.", { n: days })),
+  points(t("Có ghi"), [
+    t("Phiên bản app, Windows, Python, Qt"),
+    t("Loại lỗi và vị trí trong code"),
+    t("Hệ thống mypage (axol, i-web, snar), bước bị hỏng, số lần thử lại"),
+    t("Mỗi ngày: số lần chạy đã làm tròn và thời gian của từng bước"),
+  ]),
+  points(t("Không ghi"), [
+    t("Tên, số lượng và địa chỉ trang của các công ty"),
+    t("Nội dung thư, trang web, ES, hồ sơ, câu hỏi và câu trả lời của AI"),
+    t("ID, mật khẩu, cookie, tên người dùng Windows"),
+  ]),
+  h("p", { class: "quiet" }, t("Đổi lại lúc nào cũng được trong Cài đặt, mục Chẩn đoán.")));
+}
+
+function crashForm() {
+  openForm({
+    title: t("Lần trước app tắt đột ngột"), submit: t("Báo lỗi"), cancel: t("Bỏ qua"),
+    // Đợi khung này đóng hẳn (formClosed) rồi mới xin khung xem trước
+    save: () => formBox.addEventListener("close", () => call("reportBug"), { once: true }),
+  },
+  paragraph(t("Bạn có muốn báo lỗi không? App sẽ cho bạn xem trước toàn bộ nội dung.")));
+}
+
+function logForm({ text }) {
+  openForm({ title: t("Log chẩn đoán"), cancel: t("Đóng"), wide: true },
+    text
+      ? h("pre", { class: "raw", tabindex: 0, "aria-label": t("Log chẩn đoán") }, text)
+      : paragraph(t("Chưa có gì trong log.")));
+}
+
+function reportForm({ title, body, most }) {
+  const name = h("input", { class: "field", id: "report-title", autocomplete: "off", spellcheck: "false", maxlength: most, value: title });
+  const text = h("textarea", { class: "field raw", id: "report-body", spellcheck: "false" });
+  text.value = body;
+  openForm({
+    title: t("Xem trước bản báo lỗi"), submit: t("Mở trang GitHub"), wide: true,
+    save: () => call("sendReport", name.value, text.value),
+  },
+  h("p", { class: "public" }, t("Issue trên GitHub là công khai: ai cũng đọc được, kể cả sau này. Xóa chỗ nào bạn không muốn cho người khác thấy.")),
+  labelled(t("Tiêu đề"), name),
+  labelled(t("Nội dung"), text),
+  h("p", { class: "quiet" }, t("Mở trang là nội dung này đã tới GitHub, nằm trong địa chỉ trang. Issue chỉ được đăng khi bạn tự bấm Submit ở đó, cần có tài khoản GitHub.")));
 }

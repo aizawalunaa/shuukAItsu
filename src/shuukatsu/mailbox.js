@@ -4,13 +4,17 @@
 // Không bao giờ bấm nút, ô nhập, hay link có tên là một thao tác (提出, 予約, 削除...).
 (function (request) {
   const ACTION =
-    "提出|送信|予約|応募|エントリー|申込|申し込み|確定|キャンセル|辞退|退会|削除|返信|変更|登録|参加|受諾|承諾|ログアウト";
+    "提出|送信|予約|応募|エントリー|申込|申し込み|確定|キャンセル|辞退|退会|削除|返信|変更|登録|参加|受諾|承諾|ログアウト|" +
+    "申請する|承認する|欠席する|取りやめ|取り?止め|取り?消し?|取り?下げ|申しこみ|お?断りする";
   const HAS_ACTION = new RegExp(`${ACTION}|設定|作成|ゴミ箱|停止|logout|sign\\s*out|delete`, "i");
   // Tiêu đề thư hay chứa các chữ trên (ES提出締切のご案内), nên chỉ chặn khi link chính là thao tác đó
-  const IS_ACTION = new RegExp(`(${ACTION})(する|します|はこちら|はコチラ|へ|へ進む|画面へ|ページへ)?[>＞»→]*$`);
+  const IS_ACTION = new RegExp(`(${ACTION})(する|します|る|はこちら|はこちらから|はコチラ|へ|へ進む|画面へ|ページへ|フォーム|フォームへ)?[>＞»→]*$`);
   // Link phụ nằm cạnh mỗi thư, không phải thư và không bao giờ được bấm
   const SIDE = /^((お気に入り|ブックマーク)(に|から|を)?(追加|登録|削除|解除)?(する)?|添付(ファイル)?([:：]?\d+件?)?|(削除|ゴミ箱)(する|へ移動|に移動)?)$/;
-  const BAD_TARGET = /log-?out|sign-?out|delete|remove|cancel|withdraw|unsubscribe/i;
+  const BAD_TARGET = /log-?out|sign-?out|delete|remove|cancel|withdraw|unsubscribe|decline|accept|reserv/i;
+  // Đường dẫn viết hành động bằng romaji, hoặc bằng chữ Nhật mã hóa %
+  const ROMAJI = /jitai|yoyaku|mou?s(h)?ikomi|taikai|dattai|oubo|kakutei|sakujo|tori?kes(h)?i|torisage|tei(sh|sy)uts?u|hens(h)?in|kesseki|(sh|sy)usseki|(sh|sy)oudaku/i;
+  const JAPANESE = /辞退|予約|応募|申し?込|提出|送信|退会|削除|取り?消|キャンセル|確定|承諾|受諾|欠席/;
   const PEOPLE = /社長|代表|先輩|社員|トップ|OB|OG/;
   const BOX = [
     [6, /^(全て|すべて|全)の?(メッセージ|メール|レター)(を見る|を確認|一覧)?$/],
@@ -32,7 +36,9 @@
   const PAGING = /^(次へ?|前へ?|次の.*|前の.*|最初へ?|最後へ?|戻る|top|home|ホーム|トップ|[\d<>«»‹›\s]+)$/i;
   const EMPTY = /(メッセージ|メール|お知らせ|データ|通知).{0,12}(ありません|ございません|0\s*件)/;
 
-  const clean = (text) => (text || "").normalize("NFKC").replace(/\s+/g, " ").trim();
+  const clean = (text) => (text || "").normalize("NFKC").replace(/[\u00ad\u200b-\u200f\u2060\ufeff]/g, "").replace(/\s+/g, " ").trim();
+  // Site hay chèn dấu cách cho cân chữ: "辞　退". Giữ dấu ngoặc: "ご案内(要予約)" là tên thư
+  const tight = (text) => text.replace(/[\s・·.\-]+/g, "");
   const visible = (el) =>
     el.getClientRects().length > 0 && getComputedStyle(el).visibility !== "hidden";
   const documents = (function walk(doc) {
@@ -53,7 +59,10 @@
   // Địa chỉ mở thẳng được, "" nếu phải bấm, null nếu không được đụng vào
   function target(el) {
     const href = el.getAttribute("href") || "";
-    if (BAD_TARGET.test(`${href} ${el.getAttribute("onclick") || ""}`)) return null;
+    const code = `${href} ${el.getAttribute("onclick") || ""}`;
+    let plain = code;
+    try { plain = decodeURIComponent(code); } catch (e) {} // địa chỉ mã hóa kiểu Shift_JIS
+    if (BAD_TARGET.test(code) || ROMAJI.test(plain) || JAPANESE.test(tight(plain.split("?")[0].normalize("NFKC")))) return null;
     if (/^\s*(javascript:|#|$)/i.test(href)) return "";
     const url = new URL(el.href);
     return /^https?:$/.test(url.protocol) && url.host === location.host ? url.href : null;
@@ -138,7 +147,7 @@
       const mailArea = inMailArea(row.node);
       if (strict && !mailArea) continue;
       const url = target(el);
-      const blocked = url === null || IS_ACTION.test(whole) || IS_ACTION.test(text);
+      const blocked = url === null || IS_ACTION.test(tight(whole)) || IS_ACTION.test(tight(text));
       const mail = { el, label: text, date: clean(row.date), url, blocked };
       // Các thư có cùng vị trí trong cây trang, dù mỗi thư nằm trong một khung riêng
       let kind = mailArea ? "mail" : "other";

@@ -91,3 +91,8 @@ def export_answers(parent: QWidget, store: Store) -> None:
     if path := _ask_path(parent, t("Xuất Kho ES"), name, t("File chữ (*.txt)")):
         text = answers_text(answers, {a.id: a.name for a in store.accounts()})
         _write(parent, t("Xuất Kho ES"), path, text)
+
+
+def open_issue(url: str) -> bool:
+    """Mở trang tạo issue trong trình duyệt của người dùng. Địa chỉ đã mã hóa sẵn."""
+    return QDesktopServices.openUrl(QUrl.fromEncoded(url.encode("ascii")))

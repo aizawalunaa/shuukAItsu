@@ -41,6 +41,18 @@ def is_good(path: Path) -> bool:
         return False
 
 
+def setting(db: Path, key: str) -> str | None:
+    """Đọc một cài đặt khi chưa mở dữ liệu: chưa đặt thì "", không đọc được file nào thì None.
+
+    File chính hỏng thì lấy ở bản sao lưu mới nhất còn đọc được.
+    """
+    for path in (db, *existing(db)):
+        with contextlib.suppress(sqlite3.Error), contextlib.closing(_open(path)) as opened:
+            row = opened.execute("SELECT value FROM settings WHERE key = ?", (key,)).fetchone()
+            return row[0] if row else ""
+    return None
+
+
 def copy(source: Path, target: Path) -> None:
     """Chép qua API của SQLite nên an toàn cả khi app đang mở. Chỉ thay file đích khi đã xong."""
     target.parent.mkdir(parents=True, exist_ok=True)

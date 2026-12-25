@@ -1,18 +1,30 @@
 """Đọc danh sách tài khoản từ Excel. Mật khẩu đi thẳng vào keyring, không in, không ghi file."""
 
 import re
+import unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
 
 from . import vault
 from .store import Store
 
-# (mục, tên hiện cho người dùng, mẫu để đoán cột). Thứ tự này cũng là thứ tự đoán.
+# Chữ "ID" đứng riêng, kể cả dính vào chữ Nhật (ログインID), chỗ mà \b không tách được
+_ID = r"(?<![a-z])id(?![a-z])"
+# (mục, tên hiện cho người dùng, các mẫu để đoán cột, mẫu chắc hơn đứng trước). Thứ tự này cũng là
+# thứ tự đoán. マイページID và 会社ID không phải URL hay tên công ty.
 _COLUMNS = (
-    ("password", "Mật khẩu", r"pass|mật khẩu|^mk$|パスワード"),
-    ("url", "URL mypage", r"mypage|マイページ|url|link|web"),
-    ("name", "Tên công ty", r"cty|công ty|company|会社|企業|^tên"),
-    ("login_id", "Login ID", r"account|^acc|login|\bid\b|user|tài khoản|^tk$"),
+    ("password", "Mật khẩu", (r"pass|mật khẩu|^mk$|パスワード|(?<![a-z/])pw(?![a-z])",)),
+    ("url", "URL mypage", (r"url", rf"^(?!.*{_ID}).*(mypage|マイページ|link|web)")),
+    (
+        "name",
+        "Tên công ty",
+        (rf"^(?!.*{_ID})(.*(cty|công ty|company|会社|企業)|tên(?! đăng nhập))",),
+    ),
+    (
+        "login_id",
+        "Login ID",
+        (r"login|ログイン|đăng nhập", r"account|^acc|アカウント|user|ユーザー|tài khoản|^tk$", _ID),
+    ),
 )
 FIELDS = {name: label for name, label, _ in _COLUMNS}
 
@@ -57,12 +69,18 @@ def read_headers(path: Path | str) -> list[str]:
 
 def guess_mapping(headers: list[str]) -> dict[str, int]:
     """Đoán cột theo tên. Người dùng xác nhận lại trước khi import."""
+    # ＩＤ, ﾛｸﾞｲﾝ thành chữ thường gặp, user_id thành user id
+    plain = [unicodedata.normalize("NFKC", header).replace("_", " ") for header in headers]
     mapping: dict[str, int] = {}
-    for name, _, pattern in _COLUMNS:
-        for i, header in enumerate(headers):
-            if i not in mapping.values() and re.search(pattern, header, re.I):
-                mapping[name] = i
-                break
+    for name, _, patterns in _COLUMNS:
+        found = (
+            i
+            for pattern in patterns
+            for i, header in enumerate(plain)
+            if i not in mapping.values() and re.search(pattern, header, re.I)
+        )
+        if (column := next(found, None)) is not None:
+            mapping[name] = column
     return mapping
 
 

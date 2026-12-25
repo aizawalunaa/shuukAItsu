@@ -166,7 +166,7 @@ def test_system_of():
     axol = "https://axol.jp/zw/s/{}/mypage/login"
     assert updater.system_of(axol.format("a_28")) == updater.system_of(axol.format("b_28"))
     iweb = updater.system_of("https://mypage.1234.i-webs.jp/a/")
-    assert iweb == updater.system_of("https://mypage.5162.i-webs.jp/b/") != "generic"
+    assert iweb == updater.system_of("https://mypage.5678.i-webs.jp/b/") != "generic"
     assert updater.system_of("https://a.example.jp/x") == updater.system_of(
         "https://a.example.jp/y"
     )

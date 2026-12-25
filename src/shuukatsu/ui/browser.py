@@ -1,10 +1,12 @@
 """Khung web: mỗi công ty một profile (cookie riêng) và một luồng đăng nhập riêng."""
 
+import time
 from contextlib import contextmanager
 from pathlib import Path
 from urllib.parse import urlsplit
 
 from PySide6.QtCore import QEvent, QObject, QTimer, QUrl, Signal
+from PySide6.QtGui import QDesktopServices
 from PySide6.QtWebEngineCore import (
     QWebEngineDownloadRequest,
     QWebEnginePage,
@@ -15,10 +17,12 @@ from PySide6.QtWebEngineCore import (
 from PySide6.QtWebEngineWidgets import QWebEngineView
 from PySide6.QtWidgets import QFileDialog, QMessageBox
 
-from .. import autofill, autologin, mailbox, person, scan, vault
-from ..adapters import find_adapter
+from .. import autofill, autologin, diagnostics, mailbox, person, scan, vault
+from ..adapters import company_folder, find_adapter, in_folder
 from ..ai import Page
 from ..autologin import Action, LoginFlow, origin_of
+from ..diagnostics import Code, System
+from ..diagnostics import Step as Stage
 from ..i18n import t
 from ..paths import profile_dir
 from ..redact import redact
@@ -31,6 +35,14 @@ MAX_VISITED = 15
 WATCH_MS = 1000
 ENTER_MS = 10_000  # chờ trang mypage mở ra sau khi bấm link vào mypage
 SETTLE_MS = 1500  # chờ phần trang được dựng bằng JavaScript
+STRAY = (
+    "Form đăng nhập ở trang này gửi tới địa chỉ khác, không phải trang của công ty. "
+    "App không điền mật khẩu ở đây."
+)
+# Link kiểu khác (zoommtg:, ms-...:) là để mở một app khác trên máy: phải hỏi người dùng
+SAFE_SCHEMES = {"http", "https", "about", "data", "blob", "javascript", "mailto", "file", "qrc"}
+SAFE_SCHEMES |= {"view-source", "chrome-error", "chrome", "filesystem", ""}
+MAX_POPUPS = 5  # trang bị chèn mã có thể mở cửa sổ không ngừng
 MIN_ZOOM = 0.5  # nhỏ hơn nữa thì không đọc nổi
 WIDTH_SCRIPT = """JSON.stringify([
   document.documentElement.clientWidth,
@@ -61,15 +73,27 @@ def make_profile(account_id: int, parent: QObject) -> QWebEngineProfile:
     return profile
 
 
+def _window_title(view: QWebEngineView) -> str:
+    # FullyEncoded: tên miền có chữ giống chữ Latin hiện thành xn--...
+    host = view.url().host(QUrl.ComponentFormattingOption.FullyEncoded)
+    return " | ".join(filter(None, [host, view.title()]))
+
+
 class _Page(QWebEnginePage):
     def __init__(self, session: "CompanySession", parent: QObject):
         super().__init__(session.profile, parent)
         self._session = session
 
     def createWindow(self, _type):
-        return self._session.open_popup().page()
+        popup = self._session.open_popup() if self._session.may_open_popup() else None
+        return popup and popup.page()
 
     def acceptNavigationRequest(self, url, kind, is_main_frame) -> bool:
+        if url.scheme().lower() not in SAFE_SCHEMES:
+            # Qt chỉ hỏi tới đây khi người dùng vừa bấm. Hỏi sau, vì đang ở giữa việc của Chromium
+            link = QUrl(url)
+            QTimer.singleShot(0, lambda: self._session.ask_outside(link))
+            return False
         if is_main_frame and kind == QWebEnginePage.NavigationType.NavigationTypeLinkClicked:
             self._session.on_link_clicked()
         return super().acceptNavigationRequest(url, kind, is_main_frame)
@@ -111,6 +135,9 @@ class CompanySession(QObject):
         self.account_id = account_id
         account = store.account(account_id)
         self.home_url = account.url
+        self.system = System.of(account.url)  # chẩn đoán chỉ được biết loại adapter
+        self._begun: dict[Stage, float] = {}  # bước đang đo, bắt đầu lúc nào
+        self._noted: set[Code] = set()  # lỗi đăng nhập đã ghi trong lần mở này
         self.registering = account.registering  # đang tạo tài khoản: không tự đăng nhập
         self.login_url = ""  # trang login gặp trong lúc đăng ký
         self.last_message = ""
@@ -129,7 +156,7 @@ class CompanySession(QObject):
         self._want_top = False
         self._entered = False  # đã thử vào mypage từ trang site để lại sau khi đăng nhập
         self._entering = QTimer(self, singleShot=True, interval=ENTER_MS)
-        self._entering.timeout.connect(self._probe)  # không vào được thì đọc trang đang mở
+        self._entering.timeout.connect(self._not_entered)
         self._settle = QTimer(self, singleShot=True, interval=SETTLE_MS)
         self._settle.timeout.connect(self._read_top)
         self._fit = QTimer(self, singleShot=True, interval=250)
@@ -167,6 +194,8 @@ class CompanySession(QObject):
         self._entered = False
         self._entering.stop()
         self._top_url = ""
+        self._noted.clear()
+        self._begun = {Stage.OPEN_PAGE: time.monotonic()}
         self.view.load(QUrl(self.home_url))
 
     def retry_login(self) -> None:
@@ -181,20 +210,22 @@ class CompanySession(QObject):
         if not origin.startswith("https://"):
             self._say("Trang này không phải https nên app không điền mật khẩu.")
             return
-        if origin != origin_of(self.home_url):
+        home = origin_of(self.home_url)
+        same_company = in_folder(url, company_folder(self.home_url))
+        if origin != home or not same_company:
             answer = QMessageBox.question(
                 self.view,
                 t("Địa chỉ khác với URL đã lưu"),
                 t(
                     "Trang đang mở là {origin}, khác với {saved}.\n"
                     "Bạn có chắc muốn điền ID và mật khẩu vào trang này không?",
-                    origin=origin,
-                    saved=origin_of(self.home_url),
+                    origin=origin if same_company else origin + company_folder(url),
+                    saved=home if same_company else home + company_folder(self.home_url),
                 ),
             )
             if answer != QMessageBox.StandardButton.Yes:
                 return
-        self._act(Action.FILL, url)
+        self._act(Action.FILL, url, by_user=True)
 
     def unattended(self) -> bool:
         return self.background or self._reading
@@ -239,7 +270,7 @@ class CompanySession(QObject):
         self.background = False
         for popup in self._popups:
             if not popup.property("reading"):
-                popup.show()
+                self._show_popup(popup)
 
     def close(self) -> None:
         self.closed = True
@@ -253,19 +284,86 @@ class CompanySession(QObject):
         self._popups.clear()
         self.deleteLater()
 
+    # --- chẩn đoán: chỉ loại adapter, bước và mã lỗi ---
+    def _took(self, stage: Stage) -> float | None:
+        begun = self._begun.pop(stage, None)
+        return None if begun is None else time.monotonic() - begun
+
+    def _note_opened(self, ok: bool) -> None:
+        """Chỉ tính trang app tự mở, không tính các trang người dùng bấm sang."""
+        if (seconds := self._took(Stage.OPEN_PAGE)) is None:
+            return
+        if ok:
+            diagnostics.succeeded(self.system, Stage.OPEN_PAGE, seconds)
+        else:
+            code = Code.PAGE_NOT_LOADED
+            diagnostics.failed(self.system, Stage.OPEN_PAGE, code, seconds=seconds)
+
+    def _note_login(self, step: autologin.Step) -> None:
+        if step.problem:
+            self._login_failed(step.problem)
+        elif self.flow.logged_in and not self.flow.pending:
+            if (seconds := self._took(Stage.LOGIN)) is not None:
+                diagnostics.succeeded(self.system, Stage.LOGIN, seconds)
+
+    def _login_failed(self, code: Code) -> None:
+        seconds = self._took(Stage.LOGIN)
+        if code not in self._noted:
+            self._noted.add(code)
+            fails = self.flow.fails
+            diagnostics.failed(self.system, Stage.LOGIN, code, seconds=seconds, retries=fails)
+
     # --- cửa sổ con, tải file, sự cố ---
+    def ask_outside(self, url: QUrl) -> None:
+        if self.closed or self.unattended() or self.asking:
+            return
+        link = (
+            bytes(url.toEncoded()).decode("ascii").partition("?")[0]
+        )  # mã hóa hết, không thành HTML
+        with self.asking_user():
+            answer = QMessageBox.question(
+                self.view,
+                t("Mở app khác?"),
+                t(
+                    "Trang này muốn mở một app khác trên máy bằng link:\n{link}\n"
+                    "Chỉ chọn Yes khi bạn đang muốn mở app đó, ví dụ Zoom.",
+                    link=link if len(link) <= 80 else f"{link[:80]}…",
+                ),
+                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                QMessageBox.StandardButton.No,
+            )
+        if answer == QMessageBox.StandardButton.Yes:
+            QDesktopServices.openUrl(url)
+
+    def may_open_popup(self) -> bool:
+        for view in [v for v in self._popups if v.property("shown") and not v.isVisible()]:
+            self._popups.remove(view)  # người dùng đã đóng
+            view.page().deleteLater()
+            view.deleteLater()
+        if len(self._popups) < MAX_POPUPS:
+            return True
+        self._say("Trang này mở quá nhiều cửa sổ nên app đã chặn. Đóng bớt rồi thử lại.")
+        return False
+
     def open_popup(self) -> QWebEngineView:
         view = QWebEngineView()
         view.setPage(_Page(self, view))
         view.resize(1000, 760)
-        view.titleChanged.connect(view.setWindowTitle)
+        # Tiêu đề do trang tự đặt, nên phải có địa chỉ thật đứng trước
+        view.titleChanged.connect(lambda _title: view.setWindowTitle(_window_title(view)))
+        view.urlChanged.connect(lambda _url: view.setWindowTitle(_window_title(view)))
         view.loadFinished.connect(lambda ok: ok and self._on_popup_loaded(view))
         view.page().windowCloseRequested.connect(view.close)
         view.setProperty("reading", self._reading)
         self._popups.append(view)
         if not self.unattended():
-            view.show()
+            self._show_popup(view)
         return view
+
+    @staticmethod
+    def _show_popup(view: QWebEngineView) -> None:
+        view.setProperty("shown", True)
+        view.show()
 
     def _on_popup_loaded(self, view: QWebEngineView) -> None:
         self._remember(view)
@@ -284,8 +382,11 @@ class CompanySession(QObject):
         request.setDownloadFileName(Path(target).name)
         request.accept()
 
-    def _on_crash(self, *_args) -> None:
+    def _on_crash(self, how, _code) -> None:
         self._timer.stop()
+        if how != QWebEnginePage.RenderProcessTerminationStatus.NormalTerminationStatus:
+            seconds = self._took(Stage.OPEN_PAGE)
+            diagnostics.failed(self.system, Stage.OPEN_PAGE, Code.PAGE_CRASHED, seconds=seconds)
         self._say("Trang này bị sự cố. Bấm tải lại để mở lại, các công ty khác không bị ảnh hưởng.")
 
     # --- đăng nhập ---
@@ -300,6 +401,7 @@ class CompanySession(QObject):
 
     def _on_loaded(self, ok: bool) -> None:
         self._timer.stop()
+        self._note_opened(ok)
         if not ok:
             self.set_ready()
             self._say(
@@ -326,6 +428,7 @@ class CompanySession(QObject):
             self._on_register_page(url, probe)
             return
         step = self.flow.on_page(url, probe)
+        self._note_login(step)
         self._save_flow()
         if step.message:
             self._say(step.message)
@@ -367,31 +470,71 @@ class CompanySession(QObject):
         self.view.page().runJavaScript(script, WORLD, done)
         return True
 
+    def _not_entered(self) -> None:
+        """Không vào được mypage thì đọc trang đang mở."""
+        diagnostics.failed(self.system, Stage.OPEN_PAGE, Code.MYPAGE_NOT_REACHED)
+        self._probe()
+
     def set_ready(self) -> None:
         if not self.is_ready:
             self.is_ready = True
             self.ready.emit()
 
-    def _act(self, action: Action, url: str) -> None:
+    def _act(self, action: Action, url: str, by_user: bool = False, anywhere: bool = False) -> None:
         credentials = self._credentials()
         if credentials is None:
             self._say("Chưa có login ID hoặc mật khẩu. Bấm Sửa để thêm.")
             return
-        script = autologin.act_script(find_adapter(url), action, origin_of(url), *credentials)
+        script = autologin.act_script(
+            find_adapter(url),
+            action,
+            origin_of(url),
+            *credentials,
+            folder=company_folder(url),
+            anywhere=anywhere,
+        )
         if action is Action.SUBMIT:
             self._timer.start()
-        self.view.page().runJavaScript(script, WORLD, lambda r: self._on_acted(action, r))
+            self._begun[Stage.LOGIN] = time.monotonic()
 
-    def _on_acted(self, action: Action, raw: object) -> None:
-        result = autologin.parse_result(raw)
+        def done(raw: object) -> None:
+            result = autologin.parse_result(raw)
+            if by_user and result and result.get("stray"):
+                self._ask_stray(url, result["stray"])
+            else:
+                self._on_acted(action, result)
+
+        self.view.page().runJavaScript(script, WORLD, done)
+
+    def _ask_stray(self, url: str, place: str) -> None:
+        """Form đăng nhập gửi tới nơi khác: chỉ điền khi người dùng đồng ý."""
+        answer = QMessageBox.question(
+            self.view,
+            t("Form gửi tới địa chỉ khác"),
+            t(
+                "Form đăng nhập ở trang này gửi tới {place}, không phải trang của công ty.\n"
+                "Bạn có chắc muốn điền ID và mật khẩu không?",
+                place=place,
+            ),
+        )
+        if answer == QMessageBox.StandardButton.Yes and self.view.url().toString() == url:
+            self._act(Action.FILL, url, by_user=True, anywhere=True)
+
+    def _on_acted(self, action: Action, result: dict | None) -> None:
         if result is None:
             return
         if action is Action.SUBMIT and not result.get("clicked"):
             self._timer.stop()
             self.flow.not_submitted()
+            stray = result.get("stray")
+            self._login_failed(Code.LOGIN_STRAY_FORM if stray else Code.LOGIN_NOT_CLICKED)
             self._save_flow()
             self.set_ready()
-            self._say("App chưa bấm đăng nhập được. Bạn tự đăng nhập trong khung web.")
+            self._say(
+                STRAY if stray else "App chưa bấm đăng nhập được. Bạn tự đăng nhập trong khung web."
+            )
+        elif result.get("stray"):
+            self._say(STRAY)
         elif action is Action.FILL and not result.get("filled"):
             self._say("Không tìm thấy ô ID và mật khẩu trên trang này.")
 
@@ -491,10 +634,16 @@ class CompanySession(QObject):
         return [self.view, *(popup for popup in self._popups if popup.isVisible())]
 
     def _fill_person(self, view: QWebEngineView, who: dict[str, str], by_user: bool) -> None:
+        begun = time.monotonic()
+
         def done(raw: object) -> None:
             result = autologin.parse_result(raw)
             if self.closed or not result:
                 return
+            if self.registering and (code := autofill.problem(result)):
+                diagnostics.failed(self.system, Stage.AUTOFILL, code)
+            elif self.registering and result["filled"]:
+                diagnostics.succeeded(self.system, Stage.AUTOFILL, time.monotonic() - begun)
             self._in_form = self._in_form or (self.registering and result["form"])
             if result.get("past") is not None:
                 self._past = result["past"]

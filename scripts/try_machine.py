@@ -172,7 +172,7 @@ def main() -> int:
             json.dumps(errors[:6], ensure_ascii=False, indent=1) if errors else "không có lỗi in ra"
         )
         print("mã thoát", result.returncode)
-        for log in (folder / "logs").glob("*.log"):
+        for log in (folder / "logs").glob("*.jsonl"):
             print(log.name, log.read_text(encoding="utf-8")[:1000])
     return 0
 

@@ -4,8 +4,8 @@ File này dựng giao diện và nối các phần lại với nhau. Việc mở
 session_host.py.
 """
 
-from PySide6.QtCore import QByteArray, Qt, QUrl
-from PySide6.QtGui import QDesktopServices, QKeySequence, QShortcut
+from PySide6.QtCore import QByteArray, Qt
+from PySide6.QtGui import QKeySequence, QShortcut
 from PySide6.QtWidgets import (
     QHBoxLayout,
     QLabel,
@@ -15,7 +15,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from .. import errors, scan
+from .. import scan
 from ..store import Store, now
 from . import theme
 from .ai_panel import AIPanel
@@ -103,7 +103,7 @@ class MainWindow(SessionHost):
         self.progress = QProgressBar(textVisible=False)
         self.progress.setFixedHeight(2)
         self.banner = Banner()
-        self.crash_banner = Banner("Mở file lỗi", self._open_log)
+        self.crash_banner = Banner()
 
         center = QWidget(objectName="center")
         center.setMinimumWidth(420)
@@ -271,9 +271,6 @@ class MainWindow(SessionHost):
             f"Có lỗi trong app ({what}). App vẫn chạy tiếp, nhưng việc vừa làm có thể chưa xong."
         )
 
-    def _open_log(self) -> None:
-        QDesktopServices.openUrl(QUrl.fromLocalFile(str(errors.log_path())))
-
     # --- mở công ty ---
     def open_account(self, account_id: int) -> None:
         if self._current and self._current.account_id == account_id:
@@ -286,6 +283,7 @@ class MainWindow(SessionHost):
         try:
             session = self._find_or_open(account_id)
         except Exception as error:  # lỗi ở một site không được làm hỏng app
+            self._note_not_opened(account_id, error)
             self._show_empty(account_id, f"Không mở được {account.name}: {type(error).__name__}")
             return
         session.show_to_user()

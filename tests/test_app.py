@@ -33,6 +33,31 @@ def excel(tmp_path):
     return path
 
 
+@pytest.mark.parametrize(
+    ("headers", "expected"),
+    [
+        (
+            "企業名 マイページURL ログインID パスワード",
+            {"name": 0, "url": 1, "login_id": 2, "password": 3},
+        ),
+        ("会社ID 会社名 ログインID PW", {"name": 1, "login_id": 2, "password": 3}),
+        ("マイページID マイページ 企業", {"login_id": 0, "url": 1, "name": 2}),
+        ("ログインURL ﾛｸﾞｲﾝＩＤ ログインパスワード", {"url": 0, "login_id": 1, "password": 2}),
+        ("ID company link pass", {"login_id": 0, "name": 1, "url": 2, "password": 3}),
+        ("会員ID ユーザーID", {"login_id": 1}),  # tên rõ hơn thắng, dù đứng sau
+        ("user_id video 備考", {"login_id": 0}),
+        ("tên_đăng_nhập", {"login_id": 0}),
+    ],
+)
+def test_guess_columns(headers, expected):
+    assert excel_import.guess_mapping(headers.split()) == expected
+
+
+def test_vietnamese_login_column():
+    headers = ["Tên đăng nhập", "Tên", "Mật khẩu"]
+    assert excel_import.guess_mapping(headers) == {"login_id": 0, "name": 1, "password": 2}
+
+
 def test_import_excel(store, excel, data):
     headers = excel_import.read_headers(excel)
     mapping = excel_import.guess_mapping(headers)
@@ -275,11 +300,12 @@ def test_gemini_answer():
 
 
 def test_crash_log_has_no_error_text(data):
-    from shuukatsu.errors import log_crash
+    from shuukatsu import diagnostics, errors
 
+    diagnostics.turn(True)
     try:
         raise ValueError(SECRET)
     except ValueError as error:
-        log_crash(type(error), error, error.__traceback__)
-    log = (data / "logs" / "error.log").read_text(encoding="utf-8")
+        errors.hook(type(error), error, error.__traceback__)
+    log = (data / "logs" / "events.jsonl").read_text(encoding="utf-8")
     assert "ValueError" in log and "dummy-pw" not in log

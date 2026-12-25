@@ -24,6 +24,8 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 from urllib.parse import urlsplit
 
+from .diagnostics import Code
+
 if TYPE_CHECKING:
     from .ai_api import Api
 
@@ -82,6 +84,23 @@ def _explain(detail: str) -> str:
         if re.search(pattern, detail, re.I):
             return f"{text}. ({detail[:160]})"
     return ""
+
+
+# Loại lỗi cho phần chẩn đoán. Lời báo lỗi có thể kèm dữ liệu nên chỉ dùng để chọn mã
+_CODES = (
+    (r"Không tìm thấy (?:lệnh|codex)", Code.AI_NOT_INSTALLED),
+    (r"Hết lượt|hết tiền|quota|usage limit|rate limit", Code.AI_NO_QUOTA),
+    (r"chưa đăng nhập|not logged|unauthenticated|API key", Code.AI_SIGNED_OUT),
+    (r"Không kết nối được", Code.AI_OFFLINE),
+    (r"không trả lời sau", Code.AI_TIMEOUT),
+    (r"không có model", Code.AI_WRONG_MODEL),
+    (r"không đọc được|câu trả lời trống|bị cắt giữa chừng", Code.AI_BAD_ANSWER),
+)
+
+
+def code_of(error: AIError) -> Code:
+    said = str(error)
+    return next((code for words, code in _CODES if re.search(words, said, re.I)), Code.AI_FAILED)
 
 
 def _turn_error(output: str) -> str:
@@ -233,7 +252,9 @@ def ask(
 
 
 def _program(name: str) -> str:
-    path = shutil.which(name)
+    # Chỉ tìm trong PATH: shutil.which trên Windows còn tìm ở thư mục đang đứng trước
+    folders = [f for f in os.environ.get("PATH", "").split(os.pathsep) if Path(f).is_absolute()]
+    path = next(filter(None, (shutil.which(str(Path(f, name))) for f in folders)), None)
     if not path:
         raise AIError(f"Không tìm thấy lệnh `{name}` trên máy.")
     return path

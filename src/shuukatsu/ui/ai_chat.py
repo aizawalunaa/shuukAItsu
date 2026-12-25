@@ -9,6 +9,7 @@ from dataclasses import dataclass, replace
 from PySide6.QtCore import QObject, QThreadPool, Signal
 
 from ..ai import Page, Runner
+from ..diagnostics import System
 from ..digest import answer_text, read_answer, read_summary, text_of
 from ..i18n import t
 from ..prompt import build_question, build_summary
@@ -195,6 +196,7 @@ class AIChat(QObject):
             prompt,
             self._runner,
             read_summary if question is None else read_answer,
+            System.of(account.url) if question is None else None,
         )
         # Nối vào phương thức của QObject này để Qt chuyển kết quả về luồng giao diện
         self._job.signals.done.connect(self._on_done)

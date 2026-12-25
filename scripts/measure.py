@@ -353,9 +353,11 @@ class Site:
 def seed(folder: Path) -> None:
     """Dữ liệu cỡ như đang dùng thật: mỗi công ty vài sự kiện và vài bản tóm tắt."""
     os.environ["SHUUKATSU_DATA"] = str(folder)
+    from shuukatsu import diagnostics
     from shuukatsu.paths import DB_NAME, data_dir
     from shuukatsu.store import Event, Store
 
+    diagnostics.turn(False)  # đã hỏi rồi, để khung hỏi không che màn hình
     store = Store(data_dir() / DB_NAME)
     for i in range(1, COMPANIES + 1):
         account_id = store.add(f"株式会社ダミー{i}", f"https://c{i}.example.jp/", "dummy-id-77")

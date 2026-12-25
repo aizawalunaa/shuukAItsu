@@ -6,6 +6,7 @@ AppData riêng, người dùng mở lại bằng cách khác sẽ tưởng mất
 
 import contextlib
 import os
+import subprocess
 from pathlib import Path
 
 DB_NAME = "shuukatsu.db"
@@ -42,6 +43,21 @@ def move_old_data() -> None:
         if _new().exists():
             _new().rmdir()  # chỉ xóa được khi trống
         _old().rename(_new())
+        _use_home_permissions(_new())
+
+
+def _use_home_permissions(folder: Path) -> None:
+    """Đổi tên thì Windows giữ quyền của chỗ cũ, nơi mọi tài khoản trên máy đều đọc được.
+
+    Trả về quyền của thư mục cá nhân: chỉ người dùng này, SYSTEM và quản trị máy.
+    """
+    icacls = Path(os.environ.get("SystemRoot", r"C:\Windows"), "System32", "icacls.exe")
+    subprocess.run(
+        [str(icacls), str(folder), "/reset", "/Q"],
+        capture_output=True,
+        creationflags=subprocess.CREATE_NO_WINDOW,
+        check=False,
+    )
 
 
 def profile_dir(account_id: int) -> Path:

@@ -2,11 +2,12 @@
 
 import difflib
 import json
+import time
 from collections.abc import Callable
 
 from PySide6.QtCore import QObject, QRunnable, Signal
 
-from .. import ai, digest, person, prompt, vault
+from .. import ai, diagnostics, digest, person, prompt, vault
 from ..ai import (
     DEFAULT_GEMINI_MODEL,
     DEFAULT_PROVIDER,
@@ -16,6 +17,7 @@ from ..ai import (
     make_provider,
 )
 from ..ai_api import host
+from ..diagnostics import Code, Kind, Step, System
 from ..news import fingerprint
 from ..store import Account, Event, Store
 
@@ -38,21 +40,43 @@ class Job(QRunnable):
         prompt: str,
         runner: Runner,
         read: Callable[[str], dict | None] | None = None,
+        system: System | None = None,
     ):
-        """read: đọc câu trả lời, None là sai mẫu và sẽ được hỏi lại một lần."""
+        """read: đọc câu trả lời, None là sai mẫu và sẽ được hỏi lại một lần.
+
+        system: chỉ đưa khi đây là lần tóm tắt, để phần chẩn đoán đếm và đo thời gian.
+        """
         super().__init__()
         self.setAutoDelete(False)
         self.signals = _Signals()
         self.runner = runner
         self._account_id, self._provider, self._prompt = account_id, provider, prompt
+        self._system = system
         self._usable = (lambda raw: read(raw) is not None) if read else (lambda _raw: True)
 
+    def _note(self, code: Code | None, begun: float, asked_again: bool = False) -> None:
+        if self._system is None or self.runner.cancelled:
+            return
+        seconds, step = time.monotonic() - begun, Step.AI_SUMMARY
+        if code is None:
+            diagnostics.succeeded(self._system, step, seconds)
+        else:
+            diagnostics.failed(self._system, step, code, seconds=seconds, retries=int(asked_again))
+
     def run(self) -> None:
+        begun = time.monotonic()
         try:
             answer = ai.ask(self._provider, self._prompt, self.runner, self._usable)
+            usable = self._usable(answer)
+            self._note(None if usable else Code.AI_BAD_ANSWER, begun, asked_again=not usable)
         except AIError as error:
+            self._note(ai.code_of(error), begun, isinstance(error, ai.Flaky))
             self.signals.failed.emit(self._account_id, str(error))
         except Exception as error:  # lỗi AI không được làm hỏng app
+            step = Step.AI_SUMMARY if self._system else None
+            diagnostics.record(
+                Kind.ERROR, Code.AI_FAILED, system=self._system, step=step, error=error
+            )
             self.signals.failed.emit(self._account_id, f"Lỗi khi gọi AI: {type(error).__name__}")
         else:
             self.signals.done.emit(self._account_id, answer)

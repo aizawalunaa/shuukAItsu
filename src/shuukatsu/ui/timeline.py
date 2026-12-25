@@ -82,6 +82,8 @@ class HoverCard(QFrame):
         self._title = QLabel(objectName="eventTitle", wordWrap=True)
         self._when = QLabel()
         self._original = QLabel(objectName="original", wordWrap=True)
+        for label in (self._company, self._title, self._when, self._original):
+            label.setTextFormat(Qt.TextFormat.PlainText)  # chữ từ trang web và AI
         layout = QGridLayout(self)
         layout.setContentsMargins(12, 10, 12, 11)
         layout.setHorizontalSpacing(8)

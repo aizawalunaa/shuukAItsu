@@ -10,7 +10,7 @@ from PySide6.QtCore import QObject, QRunnable, QThreadPool, QTimer, QUrl, Signal
 from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import QApplication, QFileDialog, QMessageBox
 
-from .. import ai, backup, errors, i18n, tidy, trial
+from .. import ai, backup, diagnostics, i18n, tidy, trial
 from ..ai_api import clean_address, host
 from ..i18n import moment, t, translate
 from ..prompt import TEST, rules
@@ -98,6 +98,7 @@ class Preferences(QObject):
             "scanChoices": [
                 (str(n), t("{n} ngày", n=n) if n else t("Không tự xóa")) for n in tidy.SCAN_DAYS
             ],
+            "diagnostics": {"on": diagnostics.is_on(), "days": diagnostics.KEEP_DAYS},
         }
 
     def _provider(self) -> str:
@@ -238,9 +239,6 @@ class Preferences(QObject):
     # --- dữ liệu ---
     def open_folder(self) -> None:
         QDesktopServices.openUrl(QUrl.fromLocalFile(str(self._store.path.parent)))
-
-    def open_logs(self) -> None:
-        QDesktopServices.openUrl(QUrl.fromLocalFile(str(errors.log_dir())))
 
     def weigh(self) -> None:
         if self._weigher is None and not self._over:

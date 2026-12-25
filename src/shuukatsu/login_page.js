@@ -88,12 +88,32 @@
     input.dispatchEvent(new Event("change", { bubbles: true }));
   }
 
+  /** Nơi form sẽ gửi tới mà không phải trang của công ty này. Trống là đúng chỗ. */
+  function strayTarget(form) {
+    const button = form.button;
+    const places = [form.password.form, form.id.form, button && button.form]
+      .filter(Boolean).map((el) => el.getAttribute("action"));
+    if (button) places.push(button.getAttribute("formaction"));
+    if (button && button.tagName === "A") places.push(button.getAttribute("href"));
+    for (const place of places) {
+      if (!place || /^\s*javascript:/i.test(place)) continue; // gửi về chính trang này
+      let url;
+      try { url = new URL(place, document.baseURI); } catch (e) { return "?"; }
+      const inside = url.origin === request.origin && url.pathname.startsWith(request.folder);
+      if (!inside) return url.origin === request.origin ? url.origin + url.pathname : url.origin;
+    }
+    return "";
+  }
+
   const form = findForm(request.spec);
   if (request.action === "probe") return probe(form);
 
-  // Trang có thể đã chuyển đi trong lúc chờ: kiểm tra lại host ngay trước khi điền.
+  // Trang có thể đã chuyển đi trong lúc chờ: kiểm tra lại địa chỉ ngay trước khi điền.
   if (location.protocol + "//" + location.host !== request.origin) return { filled: false, clicked: false };
+  if (!location.pathname.startsWith(request.folder)) return { filled: false, clicked: false };
   if (!form || !form.id) return { filled: false, clicked: false };
+  const stray = strayTarget(form);
+  if (stray && !request.anywhere) return { filled: false, clicked: false, stray };
   fill(form.id, request.loginId);
   fill(form.password, request.password);
   if (request.action !== "submit" || !form.button || captcha()) return { filled: true, clicked: false };

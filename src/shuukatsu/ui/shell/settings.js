@@ -57,8 +57,14 @@ function settingsScreen(state) {
         button(t("Dọn ngay"), () => call("clearCache"), { key: "clear-cache" })),
       prefRow(t("Trang lưu để sửa lỗi"), t("Khung các trang mypage và mẫu form app đã đọc, chỉ nằm trên máy này. Quá số ngày này thì tự xóa."),
         choices("scan_days", t("Giữ bao lâu"), s.scanChoices, s.scanDays, set("scan_days"))),
-      prefRow(t("Log lỗi"), t("Chỉ có loại lỗi và vị trí trong code, không có nội dung trang, ID hay mật khẩu. Gửi cả thư mục này khi app bị lỗi."),
-        button(t("Mở thư mục log"), () => call("openLogs"), { icon: "folder", key: "open-logs" })),
       prefRow(t("Xuất Kho ES"), t("Mọi câu trả lời thành một file chữ."), button(t("Xuất ra file"), () => call("exportAnswers"), { key: "export-answers" }))),
+    prefBlock("pref-diagnostics", t("Chẩn đoán"),
+      prefRow(t("Ghi log chẩn đoán"), t("Ghi loại lỗi, vị trí trong code, hệ thống mypage, bước bị hỏng và số liệu theo ngày. Không ghi tên công ty, địa chỉ trang, nội dung thư, ID hay mật khẩu. Log chỉ nằm trên máy này và tự xóa sau {n} ngày.", { n: s.diagnostics.days }),
+        segments("diagnostics", t("Ghi log chẩn đoán"), [["off", t("Tắt")], ["on", t("Bật")]], s.diagnostics.on ? "on" : "off", (value) => call("diagnostics", value === "on"))),
+      prefRow(t("Log đã ghi"), t("Đúng những gì đang nằm trong file."),
+        button(t("Xem log"), () => call("viewLog"), { key: "view-log" }),
+        button(t("Xóa log"), () => call("clearLog"), { key: "clear-log" })),
+      prefRow(t("Báo lỗi"), t("App soạn sẵn bản báo lỗi cho bạn xem và sửa, rồi mở trang GitHub. Bạn tự bấm gửi ở đó, app không tự gửi gì."),
+        button(t("Báo lỗi trên GitHub"), () => call("reportBug"), { key: "report-bug" }))),
   ];
 }

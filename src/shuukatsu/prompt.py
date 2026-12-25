@@ -15,10 +15,10 @@ from .ai import ANSWER_IN, Page
 from .redact import redact, strip_url
 
 FOLDER = Path(__file__).parent / "prompts"
-SUMMARY = "tom_tat.v5"
-QUESTION = "hoi.v2"
-ACTION = "thao_tac.v2"
-ES = "es.v2"
+SUMMARY = "tom_tat.v6"
+QUESTION = "hoi.v3"
+ACTION = "thao_tac.v3"
+ES = "es.v3"
 TEST = "thu.v1"
 MAX_BYTES = 150_000  # agy tự cắt ở khoảng 191.580 byte mà không báo
 LEAST = 20_000  # luôn dành cho trang chừng này, dù câu hỏi rất dài

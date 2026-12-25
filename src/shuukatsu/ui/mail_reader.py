@@ -8,8 +8,9 @@ import time
 
 from PySide6.QtCore import QObject, QTimer, QUrl, Signal
 
-from .. import autologin, mailbox, scan
+from .. import autologin, diagnostics, mailbox, scan
 from ..ai import Page
+from ..diagnostics import Code, Step
 from ..mailbox import Mail, Reading
 from .browser import WORLD, CompanySession
 
@@ -47,7 +48,8 @@ class MailReader(QObject):
         self._timer.timeout.connect(self._poll)
 
     def start(self, top: Page) -> None:
-        self._deadline = time.monotonic() + TOTAL_TIMEOUT
+        self._begun = time.monotonic()
+        self._deadline = self._begun + TOTAL_TIMEOUT
         self._here = top
         self.session.set_reading(True)
         self._draw("top")
@@ -60,9 +62,14 @@ class MailReader(QObject):
             self._drop_popups()
             self.session.set_reading(False)
 
-    def _finish(self, *notes: str) -> None:
+    def _finish(self, *notes: str, problem: Code | None = None) -> None:
         if self._over:
             return
+        system, seconds = self.session.system, time.monotonic() - self._begun
+        if problem:
+            diagnostics.failed(system, Step.READ_MAIL, problem, seconds=seconds)
+        else:
+            diagnostics.succeeded(system, Step.READ_MAIL, seconds)
         self._result.notes += notes
         self.cancel()
         self.finished.emit(self._result)
@@ -98,7 +105,8 @@ class MailReader(QObject):
             return
         if self.session.last_message:  # đòi đăng nhập lại, mất mạng, trang sập
             self._timer.stop()
-            self._finish("Chưa đọc hết hộp thư vì trang bị gián đoạn.")
+            text = "Chưa đọc hết hộp thư vì trang bị gián đoạn."
+            self._finish(text, problem=Code.MAIL_INTERRUPTED)
             return
         if time.monotonic() > self._until:
             self._timer.stop()
@@ -130,7 +138,7 @@ class MailReader(QObject):
     # --- danh sách thư ---
     def _on_box(self, box: dict | None) -> None:
         if box is None:
-            self._look_here("Không tìm thấy hộp thư.")
+            self._look_here("Không tìm thấy hộp thư.", Code.MAILBOX_NOT_FOUND)
             return
         self._saw_all = box["all"]
         self._open_link(box, self._on_list_page)
@@ -141,7 +149,7 @@ class MailReader(QObject):
         else:
             self._click("open_box", then, label=link["label"])
 
-    def _look_here(self, problem: str) -> None:
+    def _look_here(self, note: str, problem: Code) -> None:
         """Không vào được hộp thư: vài mypage hiện thư ngay trên trang đầu."""
 
         def done(found: dict | None) -> None:
@@ -150,7 +158,7 @@ class MailReader(QObject):
                 self._at_top, self._listing = True, self._here
                 self._begin(mails)
             else:
-                self._finish(problem)
+                self._finish(note, problem=problem)
 
         self._run("mails", done, strict=True)
 
@@ -170,7 +178,7 @@ class MailReader(QObject):
 
     def _on_list_page(self, page: Page | None) -> None:
         if page is None:
-            self._look_here("Không mở được hộp thư.")
+            self._look_here("Không mở được hộp thư.", Code.MAILBOX_NOT_OPENED)
             return
         if self._drop_popups():  # hộp thư ở cửa sổ con: đưa về khung chính để đọc tiếp
             self._load(page.url, self._on_list_page)
@@ -193,7 +201,11 @@ class MailReader(QObject):
         self._result.pages.append(listing)
         if not mails:
             empty = found and found["empty"]
-            self._finish(*([] if empty else ["Không nhận ra danh sách thư trong hộp thư."]))
+            if empty:
+                self._finish()
+            else:
+                text = "Không nhận ra danh sách thư trong hộp thư."
+                self._finish(text, problem=Code.MAIL_LIST_NOT_FOUND)
             return
         self._begin(mails)
 
@@ -310,4 +322,4 @@ class MailReader(QObject):
         elif older:
             notes.append(f"Còn {len(older)} thư, lần sau đọc tiếp.")
         self._result.done += [m.key for m in blocked]
-        self._finish(*notes)
+        self._finish(*notes, problem=Code.MAIL_NOT_OPENED if failed else None)

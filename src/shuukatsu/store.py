@@ -308,6 +308,7 @@ class Store:
         self._db.row_factory = sqlite3.Row
         try:
             self._db.execute("PRAGMA foreign_keys = ON")
+            self._db.execute("PRAGMA secure_delete = ON")  # xóa là ghi đè lên chỗ cũ
             self._upgrade()
         except sqlite3.Error:
             self._db.close()  # Windows không cho đổi tên file còn đang mở
@@ -350,7 +351,7 @@ class Store:
                 else:
                     seen.append(event)
             self._db.execute("INSERT OR REPLACE INTO settings VALUES ('events_tidied', '1')")
-        # Một lần: bản trước, AI đọc lại mà viết khác đi là app ghi thêm một dòng
+        # Một lần: ở bản trước, AI đọc lại mà viết khác đi là app ghi thêm một dòng
         if not self.get_setting("twins_tidied"):
             for event in _twins([e for e in self.events() if e.status == "open"]):
                 self._db.execute("UPDATE events SET status = 'hidden' WHERE id = ?", (event.id,))
@@ -515,6 +516,8 @@ class Store:
     def delete(self, account_id: int) -> None:
         with self._db:
             self._db.execute("DELETE FROM accounts WHERE id = ?", (account_id,))
+        with contextlib.suppress(sqlite3.Error):  # hết đĩa thì thôi, phần xóa đã xong
+            self._db.execute("VACUUM")  # chỗ trống từ những bản app chưa ghi đè khi xóa
 
     def suggest_stage(self, account_id: int, stage: str) -> None:
         """AI chỉ gợi ý. Gợi ý đã bị người dùng bác thì không hỏi lại."""

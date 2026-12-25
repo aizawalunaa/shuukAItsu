@@ -497,6 +497,13 @@ button.help-quote:hover { border-color: var(--color-ink); color: var(--color-ink
 .modal[data-wide] { width: min(46rem, 100% - 2 * var(--space-lg)); }
 .modal h2 { font-size: var(--text-xl); }
 .modal-foot { justify-content: flex-end; }
+/* Chẩn đoán: hỏi bật, xem log, xem trước bản báo lỗi */
+.points { display: grid; gap: var(--space-2xs); }
+.points h3 { font: var(--weight-strong) var(--text-md) / var(--leading-snug) var(--font-body); }
+.points ul { display: grid; gap: var(--space-2xs); padding-inline-start: var(--space-lg); list-style: disc; color: var(--color-ink-2); font-size: var(--text-sm); }
+.raw, textarea.field.raw { max-height: 45dvh; font-family: var(--font-code); font-size: var(--text-xs); line-height: var(--leading-body); }
+pre.raw { margin: 0; padding: var(--space-sm); border: var(--hair) solid var(--color-rule); border-radius: var(--radius-s); overflow: auto; user-select: text; cursor: auto; }
+.public { padding: var(--space-xs) var(--space-sm); border-inline-start: 2px solid var(--color-ink); font-weight: var(--weight-strong); }
 .pick-block { display: grid; gap: var(--space-2xs); min-width: 0; }
 .pick-head { display: flex; justify-content: space-between; color: var(--color-ink-2); font-size: var(--text-sm); }
 .pick-list { max-height: 45dvh; padding: var(--space-2xs); border: var(--hair) solid var(--color-rule); border-radius: var(--radius-m); overflow: hidden auto; }

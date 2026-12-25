@@ -23,11 +23,12 @@ cookies.txt
 *.pem
 *.pfx
 *.key
-# Ảnh, tài liệu: thêm bằng `git add -f` nếu thật sự cần
+# Ảnh, tài liệu: chỉ nhận ảnh của README, chụp từ dữ liệu giả
 *.png
 *.jpg
 *.jpeg
 *.pdf
+!docs/assets/**/*.png
 
 # === Python ===
 __pycache__/
@@ -50,7 +51,7 @@ desktop.ini
 $RECYCLE.BIN/
 *.lnk
 
-# === Editor, công cụ AI ===
+# === Editor, Claude Code ===
 .vscode/
 .idea/
 *.swp

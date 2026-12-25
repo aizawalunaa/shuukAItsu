@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from shuukatsu import ai, autofill, i18n, person, prompt
+from shuukatsu import ai, autofill, i18n, launch, person, prompt
 from shuukatsu.excel_import import FIELDS
 from shuukatsu.labels import DOUBTS, TOPICS, TRACKS
 from shuukatsu.store import EVENT_KINDS, STAGES
@@ -112,6 +112,7 @@ def listed_words() -> set[str]:
         *problems.values(),
         *(name for name, _ in dashboard.group_events([], now)),
         pages.COMMON,
+        launch.BROKEN,
         ai.CLAUDE_MODELS[""],
         "Mặc định của Codex",
         *DOUBTS.values(),

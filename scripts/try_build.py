@@ -145,7 +145,10 @@ class App:
         data = self.home / ".shuukatsu"
         say(code == 0, f"đóng app, mã thoát {code}")
         say(not (data / "running").exists(), "không để lại dấu tắt đột ngột")
-        say(not (data / "logs" / "error.log").exists(), "không có lỗi nào trong error.log")
+        log = data / "logs" / "events.jsonl"
+        text = log.read_text(encoding="utf-8") if log.exists() else ""
+        bad = [kind for kind in ("crash", "error") if f'"kind": "{kind}"' in text]
+        say(not bad, "không có lỗi nào trong log chẩn đoán")
 
     def kill(self) -> None:
         if self.process.poll() is None:
@@ -178,6 +181,10 @@ def first_run(exe: Path, home: Path, site: Site, out: Path) -> None:
     try:
         say(True, f"máy mới: mở được sau {app.seconds:.1f} giây")
         say(app.shell.js("document.querySelectorAll('#main .pref').length") == 3, "có đủ ba bước")
+        app.shell.see("!!document.querySelector('#form-box[open] .points')")
+        app.shell.js("document.querySelector('[data-key=form-save]').click()")
+        app.shell.see("!document.getElementById('form-box').open")
+        until((home / ".shuukatsu" / "diagnostics.json").exists, "bật chẩn đoán")
         app.shell.js("document.querySelector('[data-key=setup-ai]').click()")
         app.shell.see("!!document.querySelector('#main .pref-note')")
         print("      Thử AI:", app.shell.js("document.querySelector('.pref-note').innerText"))

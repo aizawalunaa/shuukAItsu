@@ -22,6 +22,7 @@
 
   --font-display: "Constantia", "Noto Serif JP", "Yu Mincho", "Yu Gothic UI", serif;
   --font-body: "Segoe UI Variable Text", "Segoe UI", "Noto Sans JP", "Yu Gothic UI", sans-serif;
+  --font-code: "Cascadia Mono", "Consolas", "BIZ UDGothic", monospace;
   --font-icon: "Segoe Fluent Icons", "Segoe MDL2 Assets";
   --weight-body: 400;
   --weight-strong: 600;

@@ -303,6 +303,10 @@ const RECEIVE = {
   toast,
   folderForm,
   eventForm,
+  consentForm,
+  crashForm,
+  logForm,
+  reportForm,
   key(what) {
     if (what === "search") startFind();
     else toggleSide();

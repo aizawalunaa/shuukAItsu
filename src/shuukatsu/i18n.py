@@ -16,6 +16,8 @@ from pathlib import Path
 
 FOLDER = Path(__file__).parent / "locale"
 SOURCE = "vi"
+SETTING = "language"  # tên cài đặt trong cơ sở dữ liệu
+FOR_OTHERS = "en"  # Windows không dùng thứ tiếng nào app có
 LANGUAGES = {"vi": "Tiếng Việt", "en": "English", "ja": "日本語"}
 
 _DAYS = {
@@ -47,6 +49,12 @@ def language() -> str:
 def choose(name: str) -> None:
     global _language
     _language = name if name in LANGUAGES else SOURCE
+
+
+def closest(wanted: list[str]) -> str:
+    """Thứ tiếng app có, theo thứ tự ưu tiên của Windows: ["de-DE", "ja-JP"] -> ja."""
+    known = (name.replace("_", "-").split("-")[0].lower() for name in wanted)
+    return next((name for name in known if name in LANGUAGES), FOR_OTHERS)
 
 
 @cache

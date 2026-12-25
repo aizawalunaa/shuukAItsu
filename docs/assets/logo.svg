@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="shuukAItsu">
+  <!-- Nhiều mypage xếp vào một chỗ, chấm cam là trang đang chờ bạn. Màu lấy từ tokens.css -->
+  <rect x="2" y="2" width="124" height="124" rx="28" fill="#f9f6ef" stroke="#ded8cf" stroke-width="2"/>
+  <rect x="44" y="24" width="54" height="66" rx="8" fill="#ded8cf"/>
+  <rect x="36" y="31" width="54" height="66" rx="8" fill="#877f76"/>
+  <rect x="28" y="38" width="54" height="66" rx="8" fill="#312a24"/>
+  <path d="M40 58h20M40 71h30M40 84h24" stroke="#f9f6ef" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="82" cy="40" r="15" fill="#f9f6ef"/>
+  <circle cx="82" cy="40" r="10.5" fill="#a25317"/>
+</svg>

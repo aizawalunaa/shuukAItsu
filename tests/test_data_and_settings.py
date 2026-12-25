@@ -11,7 +11,7 @@ import pytest
 from conftest import LOGIN_ID, SECRET, SITE
 from PySide6.QtWidgets import QPushButton
 
-from shuukatsu import ai, backup, errors, moving, paths, vault
+from shuukatsu import ai, backup, diagnostics, errors, moving, paths, vault
 from shuukatsu.__main__ import open_store
 from shuukatsu.store import Store
 from shuukatsu.ui import ai_job, export, settings, theme
@@ -48,6 +48,25 @@ def test_old_data_is_moved_whole(places):
     store.close()
     paths.move_old_data()  # lần mở sau không làm gì
     assert paths.data_dir() == new
+
+
+def test_moved_data_is_only_for_this_user(places):
+    """Đổi tên thì Windows giữ quyền của chỗ cũ, nơi mọi tài khoản trên máy đều đọc được."""
+
+    def everyone_reads(path):
+        done = subprocess.run(
+            ["icacls", str(path), "/findsid", "*S-1-5-32-545"], capture_output=True
+        )
+        return str(path).encode() in done.stdout
+
+    old, new = places
+    _old_data(old).close()
+    allow = ["icacls", str(old), "/grant", "*S-1-5-32-545:(OI)(CI)(RX)"]
+    subprocess.run(allow, capture_output=True, check=True)
+    assert everyone_reads(old / paths.DB_NAME)
+    paths.move_old_data()
+    for path in (new, new / paths.DB_NAME, new / "profiles" / "1" / "Cookies"):
+        assert path.exists() and not everyone_reads(path)
 
 
 def test_data_in_use_is_left_alone(places):
@@ -150,7 +169,7 @@ def test_restored_account_keeps_its_profile(store, tmp_path):
 def crash_notice(window, monkeypatch):
     monkeypatch.setattr(sys, "excepthook", errors.hook)
     monkeypatch.setattr(errors, "listener", window.crashed.emit)
-    monkeypatch.setattr(errors, "_last", "")
+    diagnostics.turn(True)
     return window.crash_banner
 
 
@@ -164,7 +183,7 @@ def test_error_in_a_button_is_shown(window, crash_notice, wait, data):
     button.click()
     wait(lambda: not crash_notice.isHidden())
     assert "KeyError" in crash_notice.label.text() and SECRET not in crash_notice.label.text()
-    log = (data / "logs" / "error.log").read_text(encoding="utf-8")
+    log = (data / "logs" / "events.jsonl").read_text(encoding="utf-8")
     assert log.count("KeyError") == 1 and SECRET not in log
 
 
@@ -301,11 +320,11 @@ def test_theme_choice(page, store, qapp):
 
 
 def test_answers_as_text(store):
-    account = store.add("dummy sample")
+    account = store.add("dummy điện tử")
     store.save_answer(None, account, "志望動機", "dummy A", 400)
     store.save_answer(None, None, "ガクチカ", "dummy B", 0)
-    text = export.answers_text(store.answers(), {account: "dummy sample"})
-    assert text.index("# Dùng chung") < text.index("dummy B") < text.index("# dummy sample")
+    text = export.answers_text(store.answers(), {account: "dummy điện tử"})
+    assert text.index("# Dùng chung") < text.index("dummy B") < text.index("# dummy điện tử")
     assert text.index("## 志望動機") < text.index("dummy A")
 
 

@@ -11,7 +11,8 @@ from PySide6.QtWebEngineCore import QWebEngineProfile
 from PySide6.QtWebEngineWidgets import QWebEngineView
 from PySide6.QtWidgets import QApplication, QMainWindow, QMessageBox, QStackedWidget
 
-from .. import backup, moving, tidy
+from .. import backup, diagnostics, moving, tidy
+from ..diagnostics import Code, Step, System
 from ..i18n import t
 from ..store import Store
 from . import theme
@@ -108,6 +109,10 @@ class SessionHost(QMainWindow):
             session = self._new_session(account_id)
         self._sessions[account_id] = session
         return session
+
+    def _note_not_opened(self, account_id: int, error: Exception) -> None:
+        system = System.of(self._store.account(account_id).url)
+        diagnostics.failed(system, Step.OPEN_PAGE, Code.OPEN_FAILED, error=error)
 
     def _close_spare(self, session: CompanySession) -> None:
         # Form đang điền dở thì không đóng: đóng là mất hết
@@ -229,6 +234,7 @@ class SessionHost(QMainWindow):
         try:
             session = self._new_session(account_id, background=True)
         except Exception as error:  # lỗi ở một site không được làm hỏng cả lượt
+            self._note_not_opened(account_id, error)
             return None, f"Không mở được: {type(error).__name__}"
         self._sessions[account_id] = session
         return session, ""

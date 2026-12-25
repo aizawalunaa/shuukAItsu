@@ -1,11 +1,12 @@
 """Đổi ngôn ngữ của phần Qt: nút có sẵn của hộp thoại (OK, Cancel, Yes, No) và lịch chọn ngày."""
 
+from pathlib import Path
+
 from PySide6.QtCore import QCoreApplication, QLocale, QTranslator
 
-from .. import i18n
-from ..i18n import t
-
-SETTING = "language"
+from .. import backup, i18n
+from ..i18n import SETTING, t
+from ..store import Store
 
 # Chữ Qt dùng cho các nút có sẵn -> chữ gốc của app
 BUTTONS = {
@@ -41,6 +42,25 @@ class _Words(QTranslator):
 
 
 _words: _Words | None = None
+
+
+def before_store(db: Path) -> str:
+    """Ngôn ngữ cho các hộp thoại hiện ra trước khi mở dữ liệu, cùng cách chọn với `settle`."""
+    saved = backup.setting(db, SETTING)
+    if saved is None:
+        return i18n.closest(QLocale.system().uiLanguages())
+    return saved or i18n.SOURCE
+
+
+def settle(store: Store, is_new: bool) -> str:
+    """Ngôn ngữ để mở app. Chưa chọn thì quyết một lần rồi lưu, đổi được trong Cài đặt.
+
+    Người mới thì theo Windows. Người đang dùng thì giữ tiếng Việt như trước giờ, không tự đổi.
+    """
+    if not store.get_setting(SETTING):
+        name = i18n.closest(QLocale.system().uiLanguages()) if is_new else i18n.SOURCE
+        store.set_setting(SETTING, name)
+    return store.get_setting(SETTING)
 
 
 def choose(app: QCoreApplication, name: str) -> None:

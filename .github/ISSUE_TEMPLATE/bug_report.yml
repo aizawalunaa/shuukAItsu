@@ -1,0 +1,36 @@
+name: Bug report / 不具合の報告
+description: Something in the app does not work. / アプリが正しく動かないとき
+title: "Bug: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue is public. Anyone can read it.** Do not write company names, mypage addresses, login IDs, passwords, email text or your own name, and do not attach screenshots that show them.
+
+        **このIssueは公開されます。誰でも読めます。** 企業名、マイページのURL、ログインID、パスワード、メールの内容、ご自身の名前は書かないでください。それらが写ったスクリーンショットも貼らないでください。
+  - type: textarea
+    id: doing
+    attributes:
+      label: What were you doing? / 何をしていましたか
+      description: The steps before the problem, and what you expected. / 不具合の前の操作と、期待していた動き
+      placeholder: |
+        1. I pressed "Update all"
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics / 診断情報
+      description: The app fills this in when you use Settings > Diagnostics > Report on GitHub. Check it, and delete anything you do not want to publish. / アプリの「設定」→「診断」→「GitHubで報告」を使うと自動で入ります。確認し、公開したくない部分は消してください。
+      render: text
+    validations:
+      required: false
+  - type: checkboxes
+    id: public
+    attributes:
+      label: Before you submit / 送信の前に
+      options:
+        - label: I checked that there is no personal information here. / 個人情報が含まれていないことを確認しました。
+          required: true

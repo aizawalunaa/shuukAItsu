@@ -79,7 +79,11 @@ ACTIONS: dict[str, tuple[type, ...]] = {
     "setupApi": (),  # hộp thoại Qt: địa chỉ, key, model
     "openData": (),
     "clearCache": (),
-    "openLogs": (),
+    "diagnostics": (bool,),  # bật, tắt ghi log chẩn đoán
+    "viewLog": (),
+    "clearLog": (),
+    "reportBug": (),  # soạn bản báo lỗi và mở khung xem trước
+    "sendReport": (str, str),  # tiêu đề, nội dung người dùng đã duyệt: mở trang tạo issue
     "setupDone": (),
     "saveCopy": (),
     "restoreCopy": (),

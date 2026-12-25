@@ -1,6 +1,6 @@
 """Hộp thoại nối AI bằng API key. Key đi thẳng vào Credential Manager, vỏ HTML không thấy."""
 
-from PySide6.QtCore import QObject, QRunnable, QThreadPool, Signal
+from PySide6.QtCore import QObject, QRunnable, Qt, QThreadPool, Signal
 from PySide6.QtWidgets import QComboBox, QHBoxLayout, QLabel, QLineEdit, QPushButton
 
 from .. import vault
@@ -58,6 +58,7 @@ class ApiDialog(FormDialog):
         self.model.setEditText(store.get_setting("api_model"))
         self.look = QPushButton(t("Lấy danh sách"))
         self.note = QLabel(objectName="muted", wordWrap=True)
+        self.note.setTextFormat(Qt.TextFormat.PlainText)  # có câu báo lỗi của máy chủ AI
 
         self.form.addRow(t("Dịch vụ"), self.service)
         self.form.addRow(t("Địa chỉ"), self.address)

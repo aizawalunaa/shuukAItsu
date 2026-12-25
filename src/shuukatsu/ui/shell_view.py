@@ -14,6 +14,8 @@ from PySide6.QtWebEngineCore import (
 from PySide6.QtWebEngineWidgets import QWebEngineView
 from PySide6.QtWidgets import QWidget
 
+from .. import diagnostics
+from ..diagnostics import Code, Kind
 from . import theme
 from .bridge import Bridge
 from .motion import animations_on
@@ -45,6 +47,8 @@ class _Page(QWebEnginePage):
     def javaScriptConsoleMessage(self, level, message, line, source) -> None:
         # Không in ra console: chữ trong lỗi có thể kèm dữ liệu cá nhân
         if level == QWebEnginePage.JavaScriptConsoleMessageLevel.ErrorMessageLevel:
+            script = (Path(source).name, line)
+            diagnostics.record(Kind.ERROR, Code.SHELL_SCRIPT, script=script)
             self.complaints.append(f"{Path(source).name}:{line} {message}")
 
 
