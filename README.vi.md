@@ -2,6 +2,8 @@
 
 # shuukAItsu
 
+**Đi xin việc các công ty nhật này cứ tạo tạo mypage mệt vcb. nhân dịp claude x2 đợt giáng sinh, tôi đã vibecode ra con app này**
+
 **Mọi mypage 就活 trong một cửa sổ. Mọi hạn chót trên một trang.**
 
 [Tải về](https://github.com/aizawalunaa/shuukAItsu/releases/latest) · [Tính năng](#tính-năng) · [Cài đặt](#cài-đặt) · [Báo lỗi](https://github.com/aizawalunaa/shuukAItsu/issues/new/choose)
