@@ -49,14 +49,20 @@ App không chạy nền, không chạy theo lịch. Tắt cửa sổ là tắt h
 
 ## Mypage được hỗ trợ
 
+App chạy trơn tru nhất ở **AXOL** và **i-web**. SNAR cũng dùng được nhưng chưa trơn tru lắm.
+
 | Hệ thống | Địa chỉ có dạng | App làm được gì |
 |---|---|---|
 | AXOL | `axol.jp` | Tự đăng nhập. Lần đầu bạn tự bấm 規約に同意してログイン, từ lần sau app bấm. |
 | i-web | `mypage.*.i-webs.jp`, `*.i-web.jpn.com` | Tự đăng nhập |
-| SNAR (sonar) | `*.snar.jp` | Tự đăng nhập rồi vào thẳng マイページ |
+| SNAR (sonar) | `*.snar.jp` | Tự đăng nhập rồi vào thẳng マイページ. Chưa trơn tru hẳn. |
 | Các site khác | mọi site `https://` | Adapter chung tự tìm ô ID và mật khẩu. Không tìm thấy thì bạn đăng nhập tay, các phần khác vẫn chạy. |
 
 Adapter riêng cho MIWS, e2r, hệ マイナビ và hệ リクナビ: coming soon, khi có người gửi địa chỉ trang login. Danh sách ở [docs/ADAPTERS.md](docs/ADAPTERS.md).
+
+## Đang phát triển
+
+- **Làm ES bằng AI từ đầu tới cuối.** AI soạn, viết, sửa ES rồi điền vào form trên mypage. Kho ES hiện đã gợi ý sửa và soạn nháp được, phần còn lại đang làm.
 
 ## Cài đặt
 

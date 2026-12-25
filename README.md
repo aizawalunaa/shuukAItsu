@@ -49,14 +49,20 @@ Nothing runs in the background or on a schedule. Close the window and it is clos
 
 ## Supported mypages
 
+The app runs smoothest on **AXOL** and **i-web**. SNAR works too, but still has rough edges.
+
 | System | Address looks like | What you get |
 |---|---|---|
 | AXOL | `axol.jp` | Automatic login. The first time you press 規約に同意してログイン yourself, after that the app does it. |
 | i-web | `mypage.*.i-webs.jp`, `*.i-web.jpn.com` | Automatic login |
-| SNAR (sonar) | `*.snar.jp` | Automatic login, then straight on to マイページ |
+| SNAR (sonar) | `*.snar.jp` | Automatic login, then straight on to マイページ. Not fully smooth yet. |
 | Everything else | any `https://` site | A general adapter looks for the ID and password fields. If it can't find them, you sign in by hand and the rest still works. |
 
 Adapters of their own for MIWS, e2r and the マイナビ and リクナビ systems: coming soon, once someone can share a login page address. The list lives in [docs/ADAPTERS.md](docs/ADAPTERS.md).
+
+## In development
+
+- **ES with AI, start to finish.** Drafting, writing and editing your ES, then filling it in on the mypage form. The ES library already suggests edits and first drafts; the rest is on the way.
 
 ## Install
 
