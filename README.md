@@ -29,7 +29,7 @@ Nếu trang **Releases** của repo có file `shuukatsu-…-win64.zip`: tải v�
 
 Trang đầu có ba bước:
 
-1. **Danh sách công ty.** Bấm **Thêm công ty** để nhập tay, hoặc **Import từ Excel**. File Excel cần một dòng tiêu đề ở sheet đầu tiên, với các cột tên công ty, URL mypage, login ID, mật khẩu. App đoán cột theo tiêu đề và cho bạn sửa trước khi nhập.
+1. **Danh sách công ty.** Bấm **Thêm công ty** để nhập tay, hoặc **Import từ Excel** ([cách làm file](#file-excel-đầu-vào)).
 2. **Mật khẩu.** Nhập cho công ty nào còn thiếu.
 3. **AI (không bắt buộc).** Vào **Cài đặt** chọn một trong các cách dưới đây, rồi bấm **Thử AI**. Không có AI thì phần còn lại của app vẫn chạy.
 
@@ -39,6 +39,33 @@ Trang đầu có ba bước:
 | Claude | lệnh `claude` (Claude Code) đã cài và đăng nhập |
 | ChatGPT | lệnh `codex` đã cài và đăng nhập |
 | API key | key của OpenAI, Gemini, DeepSeek, OpenRouter, hoặc một địa chỉ tương thích OpenAI |
+
+## File Excel đầu vào
+
+Không bắt buộc, chỉ để nhập nhiều công ty một lần. Tạo file `.xlsx` (hoặc `.xlsm`), dòng 1 của **sheet đầu tiên** là tiêu đề, mỗi dòng sau là một công ty:
+
+| Tên công ty | URL mypage | Login ID | Mật khẩu |
+|---|---|---|---|
+| 株式会社サンプル | https://mypage.example.jp/login | dummy-id-01 | dummy-pass-01 |
+| サンプル商事 | https://recruit.example.co.jp/ | dummy-id-02 | dummy-pass-02 |
+
+| Cột | Bắt buộc | Tiêu đề app tự nhận ra |
+|---|---|---|
+| Tên công ty | có | `Tên công ty`, `Company`, `会社名`, `企業名` |
+| URL mypage | nên có | `URL mypage`, `URL`, `Link`, `マイページ` |
+| Login ID | nên có | `Login ID`, `ID`, `Account`, `User`, `Tài khoản` |
+| Mật khẩu | không | `Mật khẩu`, `Password`, `パスワード` |
+
+Thứ tự cột tùy ý, có thêm cột khác cũng được. Tiêu đề khác, ví dụ `ログインID`, thì bạn tự chọn cột trong hộp thoại hiện ra trước khi nhập.
+
+**Lưu ý khi điền**
+
+- **ID, mật khẩu có số 0 ở đầu:** định dạng cột là **Text** trước khi gõ, nếu không Excel tự bỏ số 0.
+- **URL:** dán đủ cả `https://`. Ô có gắn link cũng được.
+- **Không dùng công thức:** app đọc chính công thức, không đọc kết quả.
+- **Mỗi công ty một tên riêng.** Tên đã có trong app thì app cập nhật công ty đó, ô để trống giữ nguyên dữ liệu cũ. Dòng thiếu tên công ty bị bỏ qua, app báo số dòng.
+
+**Giữ file an toàn:** mật khẩu trong file Excel là chữ thường, ai mở file cũng đọc được. Khi nhập, app cất mật khẩu vào Windows Credential Manager và không sửa file Excel, nên nhập xong hãy **tự xóa cột mật khẩu hoặc xóa cả file**. Đừng đưa file này lên GitHub hay gửi cho ai. Không muốn ghi mật khẩu ra file thì bỏ cột đó, rồi nhập từng công ty trong app.
 
 ## App làm được gì
 
